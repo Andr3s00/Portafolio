@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# agent skills
+# design-taste-frontend is ~35 MB (photos, scripts, assets); installed locally only.
+/.agents/skills/design-taste-frontend/
