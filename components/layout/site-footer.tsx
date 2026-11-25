@@ -5,8 +5,17 @@ interface SiteFooterProps {
   locale: "es" | "en";
 }
 
-export function SiteFooter({ locale }: SiteFooterProps) {
+// Con Cache Components, leer la fecha durante el render bloquea el prerender.
+// La cacheamos para que el año se calcule una vez y se reutilice.
+async function getCurrentYear() {
+  "use cache";
+
+  return new Date().getFullYear();
+}
+
+export async function SiteFooter({ locale }: SiteFooterProps) {
   const isSpanish = locale === "es";
+  const year = await getCurrentYear();
 
   return (
     <footer className="border-t py-10">
@@ -29,7 +38,7 @@ export function SiteFooter({ locale }: SiteFooterProps) {
           </div>
 
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Andrés Javier Tellez Chacón. {isSpanish ? "Todos los derechos reservados." : "All rights reserved."}
+            © {year} Andrés Javier Tellez Chacón. {isSpanish ? "Todos los derechos reservados." : "All rights reserved."}
           </p>
         </div>
       </Container>

@@ -1,9 +1,7 @@
-import { Button } from "@/components/ui/button";
+import { redirect } from "next/navigation";
+import { defaultLocale } from "@/lib/i18n";
 
-export default function Home() {
-  return (
-    <main className="flex min-h-screen items-center justify-center">
-      <Button>Hola shadcn</Button>
-    </main>
-  );
+
+export default function RootPage() {
+  redirect(`/${defaultLocale}`);
 }
