@@ -1,27 +1,38 @@
+
+import { Suspense } from "react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { isLocale, type Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n";
 
-export default async function PublicLayout({
+type Props = Readonly<{
+  children: React.ReactNode;
+  params: Promise<{ locale: Locale }>;
+}>;
+
+export default function PublicLayout({
   children,
   params,
-}: Readonly<{
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-}>) {
-  const { locale } = await params;
+}: Props) {
+  return (
+    <Suspense fallback={<main className="min-h-screen">{children}</main>}>
+      <PublicLayoutContent params={params}>
+        {children}
+      </PublicLayoutContent>
+    </Suspense>
+  );
+}
 
-  // El layout padre ([locale]/layout.tsx) ya valida el idioma.
-  // Aquí solo estrechamos el tipo antes de pasarlo a header y footer.
-  if (!isLocale(locale)) {
-    return null;
-  }
+async function PublicLayoutContent({
+  children,
+  params,
+}: Props) {
+  const { locale } = await params;
 
   return (
     <>
-      <SiteHeader locale={locale as Locale} />
+      <SiteHeader locale={locale} />
       <main className="min-h-screen">{children}</main>
-      <SiteFooter locale={locale as Locale} />
+      <SiteFooter locale={locale} />
     </>
   );
 }
