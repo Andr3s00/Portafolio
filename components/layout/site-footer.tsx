@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { Container } from "@/components/shared/container";
+import type { Locale } from "@/lib/i18n";
+import { navigation } from "@/src/data/navigation/navigation";
+import { profile } from "@/src/data/profile/profile";
 
 interface SiteFooterProps {
-  locale: "es" | "en";
+  locale: Locale;
 }
 
 // Con Cache Components, leer la fecha durante el render bloquea el prerender.
@@ -16,31 +19,39 @@ async function getCurrentYear() {
 export async function SiteFooter({ locale }: SiteFooterProps) {
   const isSpanish = locale === "es";
   const year = await getCurrentYear();
+  const links = navigation[locale];
 
   return (
-    <footer className="border-t py-10">
+    <footer className="border-t border-border py-14">
       <Container>
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+        <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div>
-            <p className="font-semibold">Andrés Javier Tellez Chacón</p>
+            <p className="text-lg font-medium tracking-tight">{profile.name}</p>
             <p className="mt-1 text-sm text-muted-foreground">
-              System Engineer & Developer
+              {profile.role[locale]}
             </p>
           </div>
 
-          <div className="flex gap-5 text-sm text-muted-foreground">
-            <Link href={`/${locale}/projects`}>
-              {isSpanish ? "Proyectos" : "Projects"}
-            </Link>
-            <Link href={`/${locale}/contact`}>
-              {isSpanish ? "Contacto" : "Contact"}
-            </Link>
-          </div>
-
-          <p className="text-sm text-muted-foreground">
-            © {year} Andrés Javier Tellez Chacón. {isSpanish ? "Todos los derechos reservados." : "All rights reserved."}
-          </p>
+          <nav
+            aria-label={isSpanish ? "Pie de página" : "Footer"}
+            className="flex flex-wrap gap-x-7 gap-y-3 text-sm text-muted-foreground"
+          >
+            {links.map((item) => (
+              <Link
+                key={item.href}
+                href={`/${locale}${item.href}`}
+                className="transition-colors hover:text-foreground"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
         </div>
+
+        <p className="mt-12 text-sm text-muted-foreground">
+          © {year} {profile.name}.{" "}
+          {isSpanish ? "Todos los derechos reservados." : "All rights reserved."}
+        </p>
       </Container>
     </footer>
   );

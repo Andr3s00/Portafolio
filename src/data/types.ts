@@ -1,0 +1,63 @@
+import type { Localized } from "@/lib/localize";
+
+export type { Localized };
+
+export type ProjectCategoryId =
+  | "aplicaciones-web"
+  | "saas"
+  | "sistemas-empresariales"
+  | "e-commerce"
+  | "integraciones";
+
+export type ProjectStatus = "produccion" | "desarrollo" | "demo" | "por-confirmar";
+
+export type ProjectTone = "ink" | "stone" | "sand" | "blue";
+
+export type ProjectCategory = {
+  id: ProjectCategoryId;
+  label: Localized<string>;
+};
+
+export type ProjectLink = {
+  kind: "visit" | "demo";
+  label: Localized<string>;
+  href: string;
+};
+
+export type Project = {
+  slug: string;
+  name: string;
+  category: ProjectCategoryId;
+  status: ProjectStatus;
+  tone: ProjectTone;
+  featured: boolean;
+  /** Contenido de detalle pendiente de validar con datos reales. */
+  provisional: boolean;
+  summary: Localized<string>;
+  problem: Localized<string>;
+  solution: Localized<string>;
+  features: Localized<string[]>;
+  architecture: Localized<string[]>;
+  technologies: string[];
+  links: ProjectLink[];
+};
+
+export type Solution = {
+  id: string;
+  title: Localized<string>;
+  description: Localized<string>;
+  categories: ProjectCategoryId[];
+};
+
+export type ContactLink = {
+  label: string;
+  href: string | null;
+};
+
+export type Profile = {
+  name: string;
+  role: Localized<string>;
+  bio: Localized<string[]>;
+  email: string;
+  links: ContactLink[];
+};

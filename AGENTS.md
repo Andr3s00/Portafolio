@@ -7,3 +7,40 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+# Repository notes
+
+Personal portfolio site: Next.js 16 (App Router, Turbopack) + React 19 + Tailwind v4 + shadcn (`base-nova` style, Base UI primitives).
+
+## Commands
+
+- `npm run dev` (Turbopack dev server), `npm run build`, `npm run start`.
+- `npm run lint` → runs `eslint` (ESLint 9 flat config in `eslint.config.mjs`) over the whole cwd.
+- **There is no test suite and no typecheck script.** Type-check with `npx tsc --noEmit`.
+- Sensible verification order: `npm run lint` → `npx tsc --noEmit` → `npm run build`.
+
+## File layout — not the usual `src/` convention
+
+- Routes live in `src/app/`, but `components/` and `lib/` are at the **repo root**, and data lives in `src/data/`.
+- `@/*` maps to the repo root (`tsconfig.json`), so imports are `@/components/...` and `@/lib/...`, and data imports use `@/src/data/...` (see `site-header.tsx`). This looks wrong — don't "fix" it.
+- Pages: `src/app/[locale]/(public)/...`; the site header/footer are in `(public)/layout.tsx`. The root `src/app/page.tsx` does nothing but redirect to the default locale.
+- shadcn primitives are in `components/ui/` and are built on **`@base-ui/react`, not Radix** — keep new components consistent with that.
+
+## i18n (hand-rolled, no library)
+
+- Locales `es` (default) and `en` are declared in `lib/i18n.ts`. `src/app/[locale]/layout.tsx` supplies `generateStaticParams` and `notFound()`s unknown locales. There is no middleware and no next-intl/`messages/` directory.
+- Components take a `locale` prop and inline strings as ternaries (`const isSpanish = locale === "es"`). Navigation labels live in `src/data/navigation/navigation.ts`.
+- Adding a locale means updating `lib/i18n.ts`, `src/data/navigation/navigation.ts`, and every component's string ternaries — there is no central dictionary.
+
+## Styling / shadcn
+
+- Tailwind v4 is CSS-first: all theme config is in `src/app/globals.css` (`@import "tailwindcss"`, `@theme inline`). There is no `tailwind.config.*`; CSS is compiled by the `@tailwindcss/turbopack` loader rule in `next.config.ts`.
+- `components.json` points at a stale CSS path (`app/globals.css`; the real file is `src/app/globals.css`). If the shadcn CLI can't find the stylesheet, fix `components.json` first.
+- `lib/utils.ts` re-exports `cn` from the `cn` npm package — it is not the usual clsx + tailwind-merge helper.
+- Installed skills are pinned in `skills-lock.json`: use the `shadcn` skill when adding components, plus `frontend-design`, `vercel-react-best-practices`, `web-design-guidelines` for UI work.
+
+## Next.js 16 quirks used in this codebase
+
+- `params` is a `Promise`: await it in an async child component that the default export wraps in `<Suspense>` — this pattern appears in every page and layout; follow it rather than awaiting directly in the default export.
+- `next.config.ts` enables `cacheComponents`, `partialPrefetching`, and `experimental.agentFeedback`.
+- `three`, `@react-three/fiber`, `@react-three/drei`, and `motion` are installed but unused anywhere in `src/` or `components/` — there is no 3D or animation code yet.

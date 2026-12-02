@@ -1,70 +1,44 @@
-
 import Link from "next/link";
+import { ProjectCard } from "@/components/projects/project-card";
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
+import type { Locale } from "@/lib/i18n";
+import { projects } from "@/src/data/projects/projects";
 
-const featuredProjects = [
-  {
-    title: "Poliedro Billing",
-    description: "Integración y gestión de facturación electrónica.",
-    technologies: ".NET · C# · MySQL",
-    href: "/projects/poliedro-billing",
-  },
-  {
-    title: "Digiturno",
-    description: "Gestión de turnos y atención al usuario.",
-    technologies: "Laravel · Livewire · MySQL",
-    href: "/projects/digiturno",
-  },
-];
-
-export function ProjectsSection({
-  locale,
-}: {
-  locale: "es" | "en";
-}) {
+export function ProjectsSection({ locale }: { locale: Locale }) {
   const isSpanish = locale === "es";
+  const featured = projects.filter((project) => project.featured);
 
   return (
-    <section className="border-t py-24">
+    <section className="border-t border-border py-24 md:py-32">
       <Container>
         <SectionHeading
-          eyebrow={isSpanish ? "Trabajo seleccionado" : "Selected work"}
           title={isSpanish ? "Proyectos destacados" : "Featured projects"}
           description={
             isSpanish
-              ? "Algunos proyectos en los que he trabajado y las soluciones que he construido."
-              : "A selection of projects and solutions I have worked on."
+              ? "Sistemas que he desarrollado para empresas y productos propios."
+              : "Systems I have built for businesses and own products."
           }
         />
 
-        <div className="grid gap-5 md:grid-cols-2">
-          {featuredProjects.map((project) => (
-            <article
-              key={project.title}
-              className="rounded-lg border p-6 transition-colors hover:bg-muted/40"
-            >
-              <p className="text-sm text-muted-foreground">
-                {project.technologies}
-              </p>
-
-              <h3 className="mt-5 text-2xl font-semibold">
-                {project.title}
-              </h3>
-
-              <p className="mt-3 text-muted-foreground">
-                {project.description}
-              </p>
-
-              <Link
-                href={`/${locale}${project.href}`}
-                className="mt-6 inline-block text-sm font-medium underline underline-offset-4"
-              >
-                {isSpanish ? "Ver proyecto" : "View project"}
-              </Link>
-            </article>
+        <div className="grid gap-x-8 gap-y-16 md:grid-cols-12">
+          {featured.map((project, index) => (
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              locale={locale}
+              size={index === 0 ? "large" : "regular"}
+              className={index === 0 ? "md:col-span-7" : "md:col-span-5"}
+            />
           ))}
         </div>
+
+        <Link
+          href={`/${locale}/projects`}
+          className="mt-16 inline-block text-sm font-medium underline-offset-4 hover:underline"
+        >
+          {isSpanish ? "Ver todos los proyectos" : "View all projects"}
+        </Link>
       </Container>
     </section>
   );

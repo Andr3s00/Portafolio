@@ -3,8 +3,8 @@ import { Suspense } from "react";
 import { HeroSection } from "@/components/sections/hero-section";
 import { AboutSection } from "@/components/sections/about-section";
 import { ProjectsSection } from "@/components/sections/projects-section";
-import { JournalSection } from "@/components/sections/journal-section";
-import { ServicesSection } from "@/components/sections/services-section";
+import { SolutionsSection } from "@/components/sections/solutions-section";
+import { ContactBand } from "@/components/shared/contact-band";
 
 type Props = {
   params: Promise<{ locale: "es" | "en" }>;
@@ -24,10 +24,10 @@ async function HomeContent({ params }: Props) {
   return (
     <>
       <HeroSection locale={locale} />
-      <AboutSection locale={locale} />
       <ProjectsSection locale={locale} />
-      <JournalSection locale={locale} />
-      <ServicesSection locale={locale} />
+      <SolutionsSection locale={locale} />
+      <AboutSection locale={locale} />
+      <ContactBand locale={locale} />
     </>
   );
 }
