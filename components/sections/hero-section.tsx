@@ -9,7 +9,7 @@ import { profile } from "@/src/data/profile/profile";
 
 const copy = {
   es: {
-    title: "Software que el negocio usa todos los días.",
+    title: "De una idea a algo real.",
     description:
       "Aplicaciones web, SaaS, sistemas empresariales e integraciones. Diseño la arquitectura, desarrollo cada pieza y la dejo funcionando en producción.",
     primary: "Ver proyectos",
@@ -17,7 +17,7 @@ const copy = {
     stack: "Stack",
   },
   en: {
-    title: "Software your business uses every day.",
+    title: "From an idea to something real.",
     description:
       "Web applications, SaaS, business systems and integrations. I design the architecture, build every piece and keep it running in production.",
     primary: "View projects",
