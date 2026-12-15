@@ -3,7 +3,7 @@ import type { Profile } from "@/src/data/types";
 // Correo y enlaces pendientes: sustituir por datos reales.
 // Un enlace con `href: null` se muestra como pendiente de configurar.
 export const profile: Profile = {
-  name: "Andrés Javier Tellez Chacón",
+  name: "EVELCUBE",
   role: {
     es: "Ingeniero de sistemas y desarrollador de software",
     en: "Systems engineer and software developer",

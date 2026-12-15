@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { ProductsMenu } from "@/components/layout/products-menu";
 import { Container } from "@/components/shared/container";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,6 +14,8 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import type { Locale } from "@/lib/i18n";
+import { localize } from "@/lib/localize";
+import { megaMenuLabels, productCategories } from "@/src/data/navigation/mega-menu";
 import { navigation } from "@/src/data/navigation/navigation";
 
 interface SiteHeaderProps {
@@ -22,6 +25,7 @@ interface SiteHeaderProps {
 export function SiteHeader({ locale }: SiteHeaderProps) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const isSpanish = locale === "es";
   const links = navigation[locale];
   const otherLocale = isSpanish ? "en" : "es";
@@ -35,39 +39,22 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background">
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-50 border-b border-border bg-background"
+    >
       <Container>
-        <div className="flex h-18 items-center justify-between">
+        <div className="flex h-18 items-center justify-between gap-6">
           <Link
             href={`/${locale}`}
             className="text-[17px] font-medium tracking-tight"
           >
-            Andrés Tellez
+            EVELCUBE
           </Link>
 
-          <nav
-            aria-label={isSpanish ? "Principal" : "Main"}
-            className="hidden items-center gap-8 md:flex"
-          >
-            {links.map((item) => {
-              const active = isActive(item.href);
-
-              return (
-                <Link
-                  key={item.href}
-                  href={`/${locale}${item.href}`}
-                  aria-current={active ? "page" : undefined}
-                  className={
-                    active
-                      ? "text-sm text-foreground"
-                      : "text-sm text-muted-foreground transition-colors hover:text-foreground"
-                  }
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
+          <div className="hidden flex-1 md:flex">
+            <ProductsMenu locale={locale} pathname={pathname} anchor={headerRef} />
+          </div>
 
           <div className="flex items-center gap-2">
             <Link
@@ -92,9 +79,9 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
                 {isSpanish ? "Menú" : "Menu"}
               </SheetTrigger>
 
-              <SheetContent className="gap-0 p-0" showCloseButton>
+              <SheetContent className="gap-0 overflow-y-auto p-0" showCloseButton>
                 <SheetTitle className="border-b px-6 py-5 text-base font-medium">
-                  Andrés Tellez
+                  EVELCUBE
                 </SheetTitle>
 
                 <nav
@@ -104,6 +91,7 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
                   {links.map((item) => (
                     <SheetClose
                       key={item.href}
+                      nativeButton={false}
                       render={
                         <Link
                           href={`/${locale}${item.href}`}
@@ -116,6 +104,26 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
                     </SheetClose>
                   ))}
                 </nav>
+
+                <div className="border-t px-6 py-5">
+                  <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-muted-foreground">
+                    {localize(megaMenuLabels.products, locale)}
+                  </p>
+                  <div className="mt-3 flex flex-col">
+                    {productCategories.map((category) => (
+                      <SheetClose
+                        key={category.id}
+                        nativeButton={false}
+                        render={
+                          <Link href={`/${locale}${category.href}`} />
+                        }
+                        className="border-b py-3 text-sm underline-offset-4 last:border-b-0 hover:underline"
+                      >
+                        {category.number}. {category.title}
+                      </SheetClose>
+                    ))}
+                  </div>
+                </div>
               </SheetContent>
             </Sheet>
           </div>

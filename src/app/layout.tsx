@@ -17,8 +17,8 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Andrés Javier Tellez Chacón | Software Engineer",
-    template: "%s | Andrés Javier Tellez Chacón",
+    default: "EVELCUBE | Software a medida",
+    template: "%s | EVELCUBE",
   },
   description:
     "Ingeniero de sistemas y desarrollador de software. Aplicaciones web, SaaS, sistemas empresariales e integraciones.",
