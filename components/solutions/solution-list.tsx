@@ -42,7 +42,7 @@ export function SolutionList({ locale, items = solutions }: SolutionListProps) {
                   <Link
                     key={project.slug}
                     href={`/${locale}/projects/${project.slug}`}
-                    className="font-medium underline-offset-4 transition-colors hover:text-brand hover:underline"
+                    className="font-medium underline-offset-4 hover:underline"
                   >
                     {project.name}
                   </Link>

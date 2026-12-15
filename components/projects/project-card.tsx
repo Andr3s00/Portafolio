@@ -62,7 +62,7 @@ export function ProjectCard({
 
         <h3
           className={cn(
-            "font-medium leading-tight tracking-[-0.02em] transition-colors group-hover:text-brand",
+            "font-medium leading-tight tracking-[-0.02em]",
             size === "large" ? "text-3xl md:text-4xl" : "text-2xl md:text-3xl"
           )}
         >

@@ -2,17 +2,17 @@ import { cn } from "@/lib/utils";
 import type { Project, ProjectTone } from "@/src/data/types";
 
 const frameTones: Record<ProjectTone, string> = {
-  ink: "bg-tone-ink text-background border-tone-ink",
+  ink: "bg-primary text-primary-foreground border-primary",
   stone: "bg-tone-stone text-foreground border-border",
   sand: "bg-tone-sand text-foreground border-border",
-  blue: "bg-tone-blue text-foreground border-border",
+  neutral: "bg-tone-neutral text-foreground border-border",
 };
 
 const blockTones: Record<ProjectTone, string> = {
   ink: "bg-background/14",
   stone: "bg-foreground/10",
   sand: "bg-foreground/10",
-  blue: "bg-brand/15",
+  neutral: "bg-foreground/10",
 };
 
 interface ProjectVisualProps {

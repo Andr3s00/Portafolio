@@ -76,7 +76,7 @@ export const projects: Project[] = [
     name: "Plataforma SaaS",
     category: "saas",
     status: "por-confirmar",
-    tone: "blue",
+    tone: "neutral",
     featured: false,
     provisional: true,
     summary: {

@@ -11,7 +11,7 @@ export type ProjectCategoryId =
 
 export type ProjectStatus = "produccion" | "desarrollo" | "demo" | "por-confirmar";
 
-export type ProjectTone = "ink" | "stone" | "sand" | "blue";
+export type ProjectTone = "ink" | "stone" | "sand" | "neutral";
 
 export type ProjectCategory = {
   id: ProjectCategoryId;

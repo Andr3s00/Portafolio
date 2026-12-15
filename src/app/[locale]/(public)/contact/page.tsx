@@ -81,7 +81,7 @@ async function ContactContent({ params }: Props) {
           <p className="text-sm text-muted-foreground">{text.emailLabel}</p>
           <a
             href={`mailto:${profile.email}`}
-            className="mt-4 inline-block break-all text-3xl font-medium tracking-[-0.03em] underline-offset-8 transition-colors hover:text-brand hover:underline md:text-5xl"
+            className="mt-4 inline-block break-all text-3xl font-medium tracking-[-0.03em] underline-offset-8 hover:underline md:text-5xl"
           >
             {profile.email}
           </a>
