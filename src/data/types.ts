@@ -49,6 +49,42 @@ export type Solution = {
   categories: ProjectCategoryId[];
 };
 
+export type ProductCategoryId =
+  | "business-management"
+  | "commerce-retail"
+  | "finance-billing"
+  | "operations-logistics"
+  | "customer-experience"
+  | "data-automation";
+
+export type ProductStatus = "available" | "in-development" | "coming-soon";
+
+export type ProductLink = {
+  label: Localized<string>;
+  href: string;
+  external?: boolean;
+};
+
+export type ProductImage = {
+  src: string;
+  alt: Localized<string>;
+};
+
+export type Product = {
+  slug: string;
+  name: string;
+  type: Localized<string>;
+  description: Localized<string>;
+  categories: ProductCategoryId[];
+  status: ProductStatus;
+  problem: Localized<string>;
+  features?: Localized<string[]>;
+  links?: ProductLink[];
+  image?: ProductImage;
+  /** Proyecto existente usado como vista previa abstracta mientras no haya capturas. */
+  projectSlug?: string;
+};
+
 export type ContactLink = {
   label: string;
   href: string | null;

@@ -19,7 +19,7 @@ export const productCategories: ProductCategory[] = [
     description:
       "Software para administrar, organizar y optimizar la gestión empresarial.",
     tags: "ERP · CRM · HRM · Gestión empresarial",
-    href: "/services",
+    href: "/products",
   },
   {
     id: "commerce-retail",
@@ -28,7 +28,7 @@ export const productCategories: ProductCategory[] = [
     description:
       "Soluciones digitales para gestionar ventas, comercios y operaciones comerciales.",
     tags: "E-commerce · POS · Marketplaces · Retail",
-    href: "/services",
+    href: "/products",
   },
   {
     id: "finance-billing",
@@ -37,7 +37,7 @@ export const productCategories: ProductCategory[] = [
     description:
       "Herramientas para administrar operaciones financieras, cobros y facturación.",
     tags: "Facturación · Pagos · Cuentas · Finanzas",
-    href: "/services",
+    href: "/products",
   },
   {
     id: "operations-logistics",
@@ -46,7 +46,7 @@ export const productCategories: ProductCategory[] = [
     description:
       "Sistemas para controlar procesos operativos, recursos y flujos de trabajo.",
     tags: "Inventarios · Logística · Distribución · Turnos",
-    href: "/services",
+    href: "/products",
   },
   {
     id: "customer-experience",
@@ -55,7 +55,7 @@ export const productCategories: ProductCategory[] = [
     description:
       "Plataformas para mejorar la interacción, atención y experiencia de los usuarios.",
     tags: "Portales · Reservas · Atención al cliente · Autoservicio",
-    href: "/services",
+    href: "/products",
   },
   {
     id: "data-automation",
@@ -64,7 +64,7 @@ export const productCategories: ProductCategory[] = [
     description:
       "Soluciones para automatizar procesos, conectar sistemas y aprovechar los datos.",
     tags: "BI · Analytics · Automatización · Integraciones",
-    href: "/services",
+    href: "/products",
   },
 ];
 
