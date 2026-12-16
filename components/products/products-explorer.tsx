@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ProductEntry } from "@/components/products/product-entry";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/lib/i18n";
+import { localize } from "@/lib/localize";
 import { productCategories } from "@/src/data/navigation/mega-menu";
 import type { Product, ProductCategoryId } from "@/src/data/types";
 
@@ -25,7 +26,7 @@ export function ProductsExplorer({ products, locale }: ProductsExplorerProps) {
     { id: "all" as const, label: isSpanish ? "Todos" : "All" },
     ...productCategories.map((category) => ({
       id: category.id as ProductCategoryId,
-      label: category.title,
+      label: localize(category.title, locale),
     })),
   ];
 

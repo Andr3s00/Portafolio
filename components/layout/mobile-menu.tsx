@@ -73,7 +73,7 @@ export function MobileMenu({ locale, pathname, onNavigate }: MobileMenuProps) {
                       <span className="font-mono text-[11px] tracking-[0.12em] text-muted-foreground">
                         {category.number}
                       </span>
-                      <span>{category.title}</span>
+                      <span>{localize(category.title, locale)}</span>
                     </span>
                     <ArrowUpRightIcon
                       aria-hidden="true"

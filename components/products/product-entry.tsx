@@ -36,7 +36,8 @@ export function ProductEntry({ product, locale }: ProductEntryProps) {
   const links = product.links ?? [];
   const categories = product.categories
     .map((id) => categoryTitles.get(id))
-    .filter((title): title is string => Boolean(title));
+    .filter((title): title is NonNullable<typeof title> => Boolean(title))
+    .map((title) => localize(title, locale));
 
   return (
     <article className="grid gap-10 py-12 md:grid-cols-12 md:items-start md:gap-12 md:py-20">

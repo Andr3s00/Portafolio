@@ -2,6 +2,7 @@ import type { Project } from "@/src/data/types";
 
 // Los proyectos marcados con `provisional: true` tienen contenido de demostración
 // o texto inferido. Sustituir por datos reales antes de publicar.
+// Los marcados con `placeholder: true` son espacios reservados sin proyecto real.
 export const projects: Project[] = [
   {
     slug: "poliedro-billing",
@@ -97,6 +98,7 @@ export const projects: Project[] = [
     tone: "neutral",
     featured: false,
     provisional: true,
+    placeholder: true,
     summary: {
       es: "Descripción pendiente. Espacio reservado para un producto propio.",
       en: "Description pending. Space reserved for an own product.",
@@ -128,6 +130,7 @@ export const projects: Project[] = [
     tone: "sand",
     featured: false,
     provisional: true,
+    placeholder: true,
     summary: {
       es: "Descripción pendiente. Espacio reservado para una tienda online.",
       en: "Description pending. Space reserved for an online store.",
@@ -159,6 +162,7 @@ export const projects: Project[] = [
     tone: "stone",
     featured: false,
     provisional: true,
+    placeholder: true,
     summary: {
       es: "Descripción pendiente. Espacio reservado para una integración entre servicios.",
       en: "Description pending. Space reserved for a service integration.",

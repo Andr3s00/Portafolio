@@ -20,7 +20,7 @@ export function ProjectsExplorer({ projects, locale }: ProjectsExplorerProps) {
 
   const featuredProjects = projects.filter((project) => project.featured);
   const moreProjects = projects.filter(
-    (project) => !project.featured && project.technologies.length > 0
+    (project) => !project.featured && !project.placeholder
   );
 
   const visibleFeatured =

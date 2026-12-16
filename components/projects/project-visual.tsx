@@ -1,3 +1,6 @@
+import Image from "next/image";
+import type { Locale } from "@/lib/i18n";
+import { localize } from "@/lib/localize";
 import { cn } from "@/lib/utils";
 import type { Project, ProjectTone } from "@/src/data/types";
 
@@ -17,13 +20,36 @@ const blockTones: Record<ProjectTone, string> = {
 
 interface ProjectVisualProps {
   project: Project;
+  locale: Locale;
   className?: string;
 }
 
-// Vista previa abstracta de la aplicación. Se sustituirá por capturas reales
-// cuando estén disponibles; no muestra datos ni texto inventados.
-// La proporción la decide cada llamador mediante `className`.
-export function ProjectVisual({ project, className }: ProjectVisualProps) {
+// Muestra la captura real cuando existe. Si no, usa una vista previa abstracta
+// sin datos ni texto inventados. La proporción la decide cada llamador.
+export function ProjectVisual({
+  project,
+  locale,
+  className,
+}: ProjectVisualProps) {
+  if (project.image) {
+    return (
+      <div
+        className={cn(
+          "relative overflow-hidden rounded-2xl border border-border bg-tone-sand",
+          className
+        )}
+      >
+        <Image
+          src={project.image.src}
+          alt={localize(project.image.alt, locale)}
+          fill
+          sizes="(min-width: 768px) 50vw, 100vw"
+          className="object-cover"
+        />
+      </div>
+    );
+  }
+
   const block = blockTones[project.tone];
 
   return (

@@ -3,9 +3,9 @@ import type { Localized } from "@/src/data/types";
 export type ProductCategory = {
   id: string;
   number: string;
-  title: string;
-  description: string;
-  tags: string;
+  title: Localized<string>;
+  description: Localized<string>;
+  tags: Localized<string>;
   href: string;
 };
 
@@ -15,55 +15,85 @@ export const productCategories: ProductCategory[] = [
   {
     id: "business-management",
     number: "01",
-    title: "Business Management",
-    description:
-      "Software para administrar, organizar y optimizar la gestión empresarial.",
-    tags: "ERP · CRM · HRM · Gestión empresarial",
+    title: { es: "Gestión empresarial", en: "Business Management" },
+    description: {
+      es: "Software para administrar, organizar y optimizar la gestión empresarial.",
+      en: "Software to manage, organize, and optimize business operations.",
+    },
+    tags: {
+      es: "ERP · CRM · HRM · Gestión empresarial",
+      en: "ERP · CRM · HRM · Business management",
+    },
     href: "/products",
   },
   {
     id: "commerce-retail",
     number: "02",
-    title: "Commerce & Retail",
-    description:
-      "Soluciones digitales para gestionar ventas, comercios y operaciones comerciales.",
-    tags: "E-commerce · POS · Marketplaces · Retail",
+    title: { es: "Comercio y retail", en: "Commerce & Retail" },
+    description: {
+      es: "Soluciones digitales para gestionar ventas, comercios y operaciones comerciales.",
+      en: "Digital solutions to manage sales, stores, and commercial operations.",
+    },
+    tags: {
+      es: "E-commerce · POS · Marketplaces · Retail",
+      en: "E-commerce · POS · Marketplaces · Retail",
+    },
     href: "/products",
   },
   {
     id: "finance-billing",
     number: "03",
-    title: "Finance & Billing",
-    description:
-      "Herramientas para administrar operaciones financieras, cobros y facturación.",
-    tags: "Facturación · Pagos · Cuentas · Finanzas",
+    title: { es: "Finanzas y facturación", en: "Finance & Billing" },
+    description: {
+      es: "Herramientas para administrar operaciones financieras, cobros y facturación.",
+      en: "Tools to manage financial operations, collections, and invoicing.",
+    },
+    tags: {
+      es: "Facturación · Pagos · Cuentas · Finanzas",
+      en: "Invoicing · Payments · Accounts · Finance",
+    },
     href: "/products",
   },
   {
     id: "operations-logistics",
     number: "04",
-    title: "Operations & Logistics",
-    description:
-      "Sistemas para controlar procesos operativos, recursos y flujos de trabajo.",
-    tags: "Inventarios · Logística · Distribución · Turnos",
+    title: { es: "Operaciones y logística", en: "Operations & Logistics" },
+    description: {
+      es: "Sistemas para controlar procesos operativos, recursos y flujos de trabajo.",
+      en: "Systems to control operational processes, resources, and workflows.",
+    },
+    tags: {
+      es: "Inventarios · Logística · Distribución · Turnos",
+      en: "Inventory · Logistics · Distribution · Queues",
+    },
     href: "/products",
   },
   {
     id: "customer-experience",
     number: "05",
-    title: "Customer & Experience",
-    description:
-      "Plataformas para mejorar la interacción, atención y experiencia de los usuarios.",
-    tags: "Portales · Reservas · Atención al cliente · Autoservicio",
+    title: { es: "Cliente y experiencia", en: "Customer & Experience" },
+    description: {
+      es: "Plataformas para mejorar la interacción, atención y experiencia de los usuarios.",
+      en: "Platforms to improve user interaction, service, and experience.",
+    },
+    tags: {
+      es: "Portales · Reservas · Atención al cliente · Autoservicio",
+      en: "Portals · Bookings · Customer service · Self-service",
+    },
     href: "/products",
   },
   {
     id: "data-automation",
     number: "06",
-    title: "Data & Automation",
-    description:
-      "Soluciones para automatizar procesos, conectar sistemas y aprovechar los datos.",
-    tags: "BI · Analytics · Automatización · Integraciones",
+    title: { es: "Datos y automatización", en: "Data & Automation" },
+    description: {
+      es: "Soluciones para automatizar procesos, conectar sistemas y aprovechar los datos.",
+      en: "Solutions to automate processes, connect systems, and leverage data.",
+    },
+    tags: {
+      es: "BI · Analytics · Automatización · Integraciones",
+      en: "BI · Analytics · Automation · Integrations",
+    },
     href: "/products",
   },
 ];

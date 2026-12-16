@@ -30,6 +30,11 @@ export type ProjectLink = {
   href: string;
 };
 
+export type ProjectImage = {
+  src: string;
+  alt: Localized<string>;
+};
+
 export type Project = {
   slug: string;
   name: string;
@@ -49,6 +54,10 @@ export type Project = {
   type?: Localized<string>;
   group?: ProjectGroupId;
   contribution?: Localized<string>;
+  /** Captura o imagen real del proyecto; si no existe se usa la vista abstracta. */
+  image?: ProjectImage;
+  /** Espacio reservado sin proyecto real; se excluye de las secciones públicas. */
+  placeholder?: boolean;
 };
 
 export type Solution = {

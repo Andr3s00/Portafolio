@@ -44,7 +44,9 @@ export function ProductPreview({
     : undefined;
 
   if (project) {
-    return <ProjectVisual project={project} className={className} />;
+    return (
+      <ProjectVisual project={project} locale={locale} className={className} />
+    );
   }
 
   const isSpanish = locale === "es";

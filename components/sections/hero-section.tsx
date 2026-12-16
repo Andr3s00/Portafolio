@@ -80,7 +80,11 @@ export function HeroSection({ locale }: { locale: Locale }) {
 
           {featured && (
             <Entrance delay={0.28} className="md:col-span-5">
-              <ProjectVisual project={featured} className="aspect-[4/5]" />
+              <ProjectVisual
+                project={featured}
+                locale={locale}
+                className="aspect-[4/5]"
+              />
             </Entrance>
           )}
         </div>

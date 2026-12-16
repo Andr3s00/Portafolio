@@ -46,6 +46,7 @@ export function ProjectCard({
         <div className="transition-transform duration-500 ease-out group-hover:scale-[1.02] group-focus-visible:scale-[1.02]">
           <ProjectVisual
             project={project}
+            locale={locale}
             className={size === "large" ? "aspect-[16/11]" : "aspect-[4/3]"}
           />
         </div>

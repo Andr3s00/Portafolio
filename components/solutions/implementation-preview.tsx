@@ -111,6 +111,7 @@ export function ImplementationPreview({
         >
           <ProjectVisual
             project={project}
+            locale={locale}
             className="aspect-[4/3] w-full md:aspect-[16/11]"
           />
         </div>

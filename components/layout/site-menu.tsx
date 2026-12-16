@@ -161,7 +161,7 @@ function ProductsPanel({ locale }: { locale: Locale }) {
                       </span>
                       <span className="flex w-full items-center justify-between gap-3">
                         <span className="text-base font-medium tracking-[-0.01em]">
-                          {category.title}
+                          {localize(category.title, locale)}
                         </span>
                         <ArrowUpRightIcon
                           aria-hidden="true"
@@ -169,10 +169,10 @@ function ProductsPanel({ locale }: { locale: Locale }) {
                         />
                       </span>
                       <span className="max-w-xs text-sm leading-6 text-muted-foreground">
-                        {category.description}
+                        {localize(category.description, locale)}
                       </span>
                       <span className="font-mono text-[11px] leading-5 text-muted-foreground">
-                        {category.tags}
+                        {localize(category.tags, locale)}
                       </span>
                       <span className="mt-1 text-xs font-medium underline-offset-4 group-hover/menu-item:underline">
                         {localize(megaMenuLabels.explore, locale)}
@@ -249,6 +249,7 @@ function ProjectsPanel({ locale }: { locale: Locale }) {
                 >
                   <ProjectVisual
                     project={project}
+                    locale={locale}
                     className="aspect-[4/3] w-full"
                   />
                   <span className="flex w-full items-start justify-between gap-3">

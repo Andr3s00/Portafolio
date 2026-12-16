@@ -93,6 +93,7 @@ export function ProjectDetail({ project, locale, others }: ProjectDetailProps) {
       <Container>
         <ProjectVisual
           project={project}
+          locale={locale}
           className="aspect-[4/3] md:aspect-[16/9]"
         />
       </Container>
