@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/shared/brand-logo";
 import { Container } from "@/components/shared/container";
 import type { Locale } from "@/lib/i18n";
 import { navigation } from "@/src/data/navigation/navigation";
@@ -26,7 +27,10 @@ export async function SiteFooter({ locale }: SiteFooterProps) {
       <Container>
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div>
-            <p className="text-lg font-medium tracking-tight">{profile.name}</p>
+            <div className="flex items-center gap-2.5">
+              <BrandLogo className="h-7 w-auto" />
+              <p className="text-lg font-medium tracking-tight">{profile.name}</p>
+            </div>
             <p className="mt-1 text-sm text-muted-foreground">
               {profile.role[locale]}
             </p>

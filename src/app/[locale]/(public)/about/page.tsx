@@ -1,6 +1,7 @@
 
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { BrandLogo } from "@/components/shared/brand-logo";
 import { ContactBand } from "@/components/shared/contact-band";
 import { Container } from "@/components/shared/container";
 import type { Locale } from "@/lib/i18n";
@@ -68,6 +69,11 @@ async function AboutContent({ params }: Props) {
       <section className="pt-16 pb-24 md:pt-24 md:pb-32">
         <Container>
           <p className="text-sm text-muted-foreground">{profile.role[locale]}</p>
+
+          <BrandLogo
+            className="mt-6 h-14 w-auto md:h-20"
+            sizes="(min-width: 768px) 96px, 64px"
+          />
 
           <h1 className="mt-6 max-w-4xl text-6xl font-medium leading-[0.95] tracking-[-0.045em] text-balance md:text-8xl">
             {profile.name}

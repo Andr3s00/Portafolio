@@ -71,4 +71,70 @@ export const productCategories: ProductCategory[] = [
 export const megaMenuLabels = {
   products: { es: "Productos", en: "Products" },
   explore: { es: "Explorar", en: "Explore" },
+  featuredProjects: { es: "Proyectos destacados", en: "Featured Projects" },
 } satisfies Record<string, Localized<string>>;
+
+export type MegaMenuCategory = {
+  id: string;
+  title: Localized<string>;
+  description: Localized<string>;
+  href: string;
+};
+
+// Clases de trabajo del mega menú de Projects. Se muestran junto a los
+// proyectos destacados; por ahora todas enlazan al listado completo.
+export const projectMenuCategories: MegaMenuCategory[] = [
+  {
+    id: "client-projects",
+    title: { es: "Proyectos de clientes", en: "Client Projects" },
+    description: {
+      es: "Aplicaciones y sistemas desarrollados para clientes.",
+      en: "Applications and systems built for clients.",
+    },
+    href: "/projects",
+  },
+  {
+    id: "open-source",
+    title: { es: "Código abierto", en: "Open Source" },
+    description: {
+      es: "Software y herramientas con código fuente abierto.",
+      en: "Software and tools with open source code.",
+    },
+    href: "/projects",
+  },
+  {
+    id: "personal-projects",
+    title: { es: "Proyectos personales", en: "Personal Projects" },
+    description: {
+      es: "Productos y aplicaciones desarrollados por iniciativa propia.",
+      en: "Products and applications built on my own initiative.",
+    },
+    href: "/projects",
+  },
+  {
+    id: "experiments-research",
+    title: { es: "Experimentos e investigación", en: "Experiments & Research" },
+    description: {
+      es: "Exploraciones técnicas, prototipos y pruebas.",
+      en: "Technical explorations, prototypes and tests.",
+    },
+    href: "/projects",
+  },
+];
+
+export const megaMenuHeadings = {
+  projects: {
+    title: { es: "Proyectos", en: "Projects" },
+    description: {
+      es: "Trabajo de ingeniería, implementaciones reales y contribuciones de código abierto.",
+      en: "Engineering work, real implementations and open-source contributions.",
+    },
+  },
+  solutions: {
+    title: { es: "Soluciones", en: "Solutions" },
+    description: {
+      es: "Ingeniería de software aplicada a necesidades reales de negocio.",
+      en: "Software engineering applied to real business needs.",
+    },
+  },
+} satisfies Record<string, { title: Localized<string>; description: Localized<string> }>;

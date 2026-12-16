@@ -22,8 +22,9 @@ export function SolutionList({ locale, items = solutions }: SolutionListProps) {
 
         return (
           <li
+            id={solution.id}
             key={solution.id}
-            className="grid gap-5 border-b border-border py-10 md:grid-cols-12 md:gap-8 md:py-12"
+            className="grid scroll-mt-24 gap-5 border-b border-border py-10 md:grid-cols-12 md:gap-8 md:py-12"
           >
             <h3 className="text-2xl font-medium leading-tight tracking-[-0.02em] md:col-span-5 md:text-3xl">
               {localize(solution.title, locale)}
