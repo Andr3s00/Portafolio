@@ -53,9 +53,27 @@ export type Project = {
 
 export type Solution = {
   id: string;
+  number: string;
   title: Localized<string>;
   description: Localized<string>;
   categories: ProjectCategoryId[];
+};
+
+export type ApproachStep = {
+  id: string;
+  number: string;
+  title: Localized<string>;
+  description: Localized<string>;
+};
+
+export type SolutionImplementation = {
+  id: string;
+  name: string;
+  description: Localized<string>;
+  /** Ids de soluciones relacionadas. */
+  capabilities: string[];
+  /** Ficha de proyecto existente, cuando está disponible. */
+  projectSlug?: string;
 };
 
 export type ProductCategoryId =

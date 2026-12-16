@@ -1,24 +1,68 @@
-
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { SolutionList } from "@/components/solutions/solution-list";
+import { ApproachSteps } from "@/components/solutions/approach-steps";
+import { ImplementationPreview } from "@/components/solutions/implementation-preview";
+import { SolutionEntry } from "@/components/solutions/solution-entry";
 import { ContactBand } from "@/components/shared/contact-band";
 import { Container } from "@/components/shared/container";
+import { SectionHeading } from "@/components/shared/section-heading";
 import type { Locale } from "@/lib/i18n";
+import { approachSteps } from "@/src/data/solutions/approach";
+import { implementations } from "@/src/data/solutions/implementations";
+import { solutions } from "@/src/data/solutions/solutions";
 
 type Props = {
   params: Promise<{ locale: Locale }>;
 };
 
+const copy = {
+  es: {
+    title: "Soluciones",
+    description:
+      "Soluciones de software construidas alrededor de necesidades reales de negocio. Desde aplicaciones a medida hasta integraciones de sistemas, convertimos procesos complejos en soluciones digitales prácticas.",
+    metaDescription:
+      "Soluciones de software de EVELCUBE: aplicaciones web a medida, sistemas de gestión, facturación electrónica, comercio electrónico, integraciones y SaaS.",
+    overviewEyebrow: "Capacidades",
+    overviewTitle: "Qué podemos construir",
+    overviewDescription:
+      "Seis áreas de ingeniería de software aplicadas a problemas concretos de negocio.",
+    approachEyebrow: "Enfoque",
+    approachTitle: "Cómo abordamos los problemas",
+    implementationsEyebrow: "Trabajo seleccionado",
+    implementationsTitle: "Implementaciones seleccionadas",
+    ctaTitle: "¿Tienes un desafío que resolver?",
+    ctaDescription:
+      "Cuéntanos qué quieres lograr. Te ayudaremos a encontrar la mejor forma de construirlo.",
+    cta: "Hablemos",
+  },
+  en: {
+    title: "Solutions",
+    description:
+      "Software solutions built around real business needs. From custom applications to system integrations, we turn complex processes into practical digital solutions.",
+    metaDescription:
+      "EVELCUBE software solutions: custom web applications, business management systems, electronic invoicing, e-commerce, integrations, and SaaS.",
+    overviewEyebrow: "Capabilities",
+    overviewTitle: "What we can build",
+    overviewDescription:
+      "Six areas of software engineering applied to concrete business problems.",
+    approachEyebrow: "Approach",
+    approachTitle: "How we approach problems",
+    implementationsEyebrow: "Selected work",
+    implementationsTitle: "Selected implementations",
+    ctaTitle: "Have a challenge to solve?",
+    ctaDescription:
+      "Tell us what you're trying to achieve. We'll help you find the right way to build it.",
+    cta: "Let's talk",
+  },
+} as const;
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const isSpanish = locale === "es";
+  const text = copy[locale];
 
   return {
-    title: isSpanish ? "Soluciones" : "Solutions",
-    description: isSpanish
-      ? "Soluciones de software a medida: aplicaciones web, sistemas empresariales, facturación, tiendas online e integraciones."
-      : "Custom software solutions: web applications, business systems, invoicing, online stores and integrations.",
+    title: text.title,
+    description: text.metaDescription,
   };
 }
 
@@ -32,30 +76,92 @@ export default function ServicesPage({ params }: Props) {
 
 async function ServicesContent({ params }: Props) {
   const { locale } = await params;
-  const isSpanish = locale === "es";
+  const text = copy[locale];
 
   return (
     <>
       <section className="pt-16 pb-16 md:pt-24 md:pb-20">
         <Container>
           <h1 className="text-6xl font-medium leading-[0.95] tracking-[-0.045em] md:text-8xl">
-            {isSpanish ? "Soluciones" : "Solutions"}
+            {text.title}
           </h1>
           <p className="mt-8 max-w-xl text-lg leading-8 text-muted-foreground md:text-xl md:leading-9">
-            {isSpanish
-              ? "Lo que puedo desarrollar para tu negocio. Cada solución parte de un caso real y se construye sobre proyectos ya entregados."
-              : "What I can build for your business. Every solution starts from a real case and builds on projects already delivered."}
+            {text.description}
           </p>
         </Container>
       </section>
 
-      <section className="pb-32">
+      <section className="pb-20 md:pb-28">
         <Container>
-          <SolutionList locale={locale} />
+          <div className="grid gap-10 md:grid-cols-12 md:gap-8">
+            <div className="md:col-span-4">
+              <div className="md:sticky md:top-24">
+                <p className="text-sm text-muted-foreground">
+                  {text.overviewEyebrow}
+                </p>
+                <h2 className="mt-4 text-4xl font-medium leading-[1.05] tracking-[-0.03em] text-balance md:text-5xl">
+                  {text.overviewTitle}
+                </h2>
+                <p className="mt-5 max-w-sm text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
+                  {text.overviewDescription}
+                </p>
+              </div>
+            </div>
+
+            <div className="md:col-span-8">
+              <ul className="border-t border-border">
+                {solutions.map((solution) => (
+                  <SolutionEntry
+                    key={solution.id}
+                    solution={solution}
+                    related={implementations.filter((implementation) =>
+                      implementation.capabilities.includes(solution.id)
+                    )}
+                    locale={locale}
+                  />
+                ))}
+              </ul>
+            </div>
+          </div>
         </Container>
       </section>
 
-      <ContactBand locale={locale} />
+      <section className="border-t border-border py-20 md:py-28">
+        <Container>
+          <SectionHeading
+            eyebrow={text.approachEyebrow}
+            title={text.approachTitle}
+          />
+          <ApproachSteps steps={approachSteps} locale={locale} />
+        </Container>
+      </section>
+
+      <section className="border-t border-border py-20 md:py-28">
+        <Container>
+          <SectionHeading
+            eyebrow={text.implementationsEyebrow}
+            title={text.implementationsTitle}
+          />
+          <div className="border-t border-border">
+            {implementations.map((implementation, index) => (
+              <div key={implementation.id} className="border-b border-border">
+                <ImplementationPreview
+                  implementation={implementation}
+                  locale={locale}
+                  index={index}
+                />
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <ContactBand
+        locale={locale}
+        title={text.ctaTitle}
+        description={text.ctaDescription}
+        cta={text.cta}
+      />
     </>
   );
 }

@@ -3,55 +3,79 @@ import type { Solution } from "@/src/data/types";
 export const solutions: Solution[] = [
   {
     id: "aplicaciones-web",
-    title: { es: "Aplicaciones web a medida", en: "Custom web applications" },
+    number: "01",
+    title: {
+      es: "Aplicaciones web a medida",
+      en: "Custom Web Applications",
+    },
     description: {
-      es: "Sistemas web diseñados alrededor del flujo real de trabajo de tu equipo, no de una plantilla.",
-      en: "Web systems designed around your team's real workflow, not a template.",
+      es: "Aplicaciones web diseñadas alrededor de los flujos de trabajo, requisitos y procesos de negocio reales de tu equipo.",
+      en: "Web applications designed around your team's real workflows, requirements, and business processes.",
     },
     categories: ["aplicaciones-web"],
   },
   {
     id: "sistemas-empresariales",
-    title: { es: "Sistemas de gestión empresarial", en: "Business management systems" },
+    number: "02",
+    title: {
+      es: "Sistemas de gestión empresarial",
+      en: "Business Management Systems",
+    },
     description: {
-      es: "Herramientas internas para gestionar procesos, información y personas con reglas claras y trazabilidad.",
-      en: "Internal tools to manage processes, information and people with clear rules and traceability.",
+      es: "Sistemas internos para gestionar operaciones, información, recursos y procesos del negocio con claridad y control.",
+      en: "Internal systems to manage business operations, information, resources, and processes with clarity and control.",
     },
     categories: ["sistemas-empresariales"],
   },
   {
     id: "facturacion",
-    title: { es: "Sistemas de facturación electrónica", en: "Electronic invoicing systems" },
+    number: "03",
+    title: {
+      es: "Sistemas de facturación electrónica",
+      en: "Electronic Invoicing Systems",
+    },
     description: {
-      es: "Emisión y gestión de facturas integradas con la base de datos y los procesos de tu negocio.",
-      en: "Invoice issuing and management integrated with your business database and processes.",
+      es: "Soluciones de facturación electrónica integradas con bases de datos, procesos contables y sistemas existentes del negocio.",
+      en: "Electronic invoicing solutions integrated with business databases, accounting processes, and existing systems.",
     },
     categories: ["sistemas-empresariales"],
   },
   {
     id: "tiendas-online",
-    title: { es: "Tiendas online", en: "Online stores" },
+    number: "04",
+    title: {
+      es: "Desarrollo de comercio electrónico",
+      en: "E-commerce Development",
+    },
     description: {
-      es: "Comercio electrónico con catálogo, pedidos y pagos pensados para la operación diaria.",
-      en: "E-commerce with catalogue, orders and payments designed for daily operations.",
+      es: "Tiendas online y plataformas de comercio diseñadas para gestionar productos, pedidos, pagos y la operación diaria.",
+      en: "Online stores and commerce platforms designed to manage products, orders, payments, and daily operations.",
     },
     categories: ["e-commerce"],
   },
   {
     id: "integraciones",
-    title: { es: "Integraciones de servicios y APIs", en: "Service and API integrations" },
+    number: "05",
+    title: {
+      es: "Integraciones de API y sistemas",
+      en: "API & System Integrations",
+    },
     description: {
-      es: "Conexión entre sistemas existentes para que la información fluya sin copiarla a mano.",
-      en: "Connecting existing systems so information flows without manual copying.",
+      es: "Conectamos sistemas, servicios y plataformas existentes para que la información fluya de forma fiable sin trabajo manual innecesario.",
+      en: "Connecting existing systems, services, and platforms so information flows reliably without unnecessary manual work.",
     },
     categories: ["integraciones"],
   },
   {
     id: "saas",
-    title: { es: "Plataformas SaaS", en: "SaaS platforms" },
+    number: "06",
+    title: {
+      es: "Desarrollo de SaaS",
+      en: "SaaS Development",
+    },
     description: {
-      es: "Productos multiusuario con autenticación, facturación de suscripciones y un panel de administración.",
-      en: "Multi-user products with authentication, subscription billing and an admin panel.",
+      es: "Plataformas de software multiusuario diseñadas para evolucionar, escalar y atender a distintos clientes desde un producto unificado.",
+      en: "Multi-user software platforms designed to evolve, scale, and serve different customers through a unified product.",
     },
     categories: ["saas"],
   },
