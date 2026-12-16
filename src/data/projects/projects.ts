@@ -11,9 +11,18 @@ export const projects: Project[] = [
     tone: "ink",
     featured: true,
     provisional: true,
+    type: {
+      es: "API de facturación y cobros",
+      en: "Billing & Invoicing API",
+    },
+    group: "client-projects",
     summary: {
-      es: "Integración y gestión de facturación electrónica.",
-      en: "Electronic invoicing integration and management.",
+      es: "Una API desarrollada con .NET para gestionar operaciones de facturación e integrar sistemas empresariales.",
+      en: "An API developed with .NET for managing billing operations and integrating business systems.",
+    },
+    contribution: {
+      es: "Desarrollo del backend en .NET con C#, la gestión de facturación electrónica y la integración con la base de datos del negocio.",
+      en: "Backend development in .NET with C#, electronic invoicing management, and integration with the business database.",
     },
     problem: {
       es: "La facturación electrónica exige procesos precisos que deben integrarse con el resto de la operación del negocio.",
@@ -48,9 +57,18 @@ export const projects: Project[] = [
     tone: "stone",
     featured: true,
     provisional: true,
+    type: {
+      es: "Sistema de gestión de turnos",
+      en: "Queue Management System",
+    },
+    group: "client-projects",
     summary: {
-      es: "Gestión de turnos y atención al usuario.",
-      en: "Queue management and customer service.",
+      es: "Un sistema para gestionar turnos, atención al cliente y operaciones de servicio.",
+      en: "A system for managing queues, customer service, and service operations.",
+    },
+    contribution: {
+      es: "Desarrollo de la aplicación web con Laravel y Livewire, la gestión de turnos y la persistencia en MySQL.",
+      en: "Web application development with Laravel and Livewire, queue management, and MySQL persistence.",
     },
     problem: {
       es: "Las filas de atención sin control generan esperas y pérdida de tiempo para el usuario y para el personal.",

@@ -18,6 +18,12 @@ export type ProjectCategory = {
   label: Localized<string>;
 };
 
+export type ProjectGroupId =
+  | "client-projects"
+  | "open-source"
+  | "personal-projects"
+  | "experiments-research";
+
 export type ProjectLink = {
   kind: "visit" | "demo";
   label: Localized<string>;
@@ -40,6 +46,9 @@ export type Project = {
   architecture: Localized<string[]>;
   technologies: string[];
   links: ProjectLink[];
+  type?: Localized<string>;
+  group?: ProjectGroupId;
+  contribution?: Localized<string>;
 };
 
 export type Solution = {

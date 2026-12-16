@@ -88,8 +88,8 @@ export const projectMenuCategories: MegaMenuCategory[] = [
     id: "client-projects",
     title: { es: "Proyectos de clientes", en: "Client Projects" },
     description: {
-      es: "Aplicaciones y sistemas desarrollados para clientes.",
-      en: "Applications and systems built for clients.",
+      es: "Software y sistemas desarrollados para empresas o clientes.",
+      en: "Software and systems developed for businesses or clients.",
     },
     href: "/projects",
   },
@@ -97,8 +97,8 @@ export const projectMenuCategories: MegaMenuCategory[] = [
     id: "open-source",
     title: { es: "Código abierto", en: "Open Source" },
     description: {
-      es: "Software y herramientas con código fuente abierto.",
-      en: "Software and tools with open source code.",
+      es: "Proyectos de código abierto, librerías y herramientas para desarrolladores.",
+      en: "Open-source projects, libraries, and developer tools.",
     },
     href: "/projects",
   },
@@ -106,8 +106,8 @@ export const projectMenuCategories: MegaMenuCategory[] = [
     id: "personal-projects",
     title: { es: "Proyectos personales", en: "Personal Projects" },
     description: {
-      es: "Productos y aplicaciones desarrollados por iniciativa propia.",
-      en: "Products and applications built on my own initiative.",
+      es: "Proyectos de software independientes e iniciativas desarrolladas por EVELCUBE.",
+      en: "Independent software projects and initiatives developed by EVELCUBE.",
     },
     href: "/projects",
   },
@@ -115,8 +115,8 @@ export const projectMenuCategories: MegaMenuCategory[] = [
     id: "experiments-research",
     title: { es: "Experimentos e investigación", en: "Experiments & Research" },
     description: {
-      es: "Exploraciones técnicas, prototipos y pruebas.",
-      en: "Technical explorations, prototypes and tests.",
+      es: "Exploraciones técnicas, prototipos, pruebas de concepto e investigación.",
+      en: "Technical explorations, prototypes, proof of concepts, and research.",
     },
     href: "/projects",
   },
