@@ -1,10 +1,12 @@
 interface SectionHeadingProps {
+  id?: string;
   eyebrow?: string;
   title: string;
   description?: string;
 }
 
 export function SectionHeading({
+  id,
   eyebrow,
   title,
   description,
@@ -15,7 +17,10 @@ export function SectionHeading({
         <p className="mb-4 text-sm text-muted-foreground">{eyebrow}</p>
       )}
 
-      <h2 className="text-4xl font-medium leading-[1.05] tracking-[-0.03em] text-balance md:text-5xl">
+      <h2
+        id={id}
+        className="text-4xl font-medium leading-[1.05] tracking-[-0.03em] text-balance md:text-5xl"
+      >
         {title}
       </h2>
 

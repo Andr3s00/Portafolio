@@ -66,7 +66,7 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
                   />
                 }
               >
-                <GlobeIcon aria-hidden="true" className="size-4" />
+                <GlobeIcon aria-hidden="true" className="size-5.0" />
               </DropdownMenuTrigger>
 
               <DropdownMenuContent
