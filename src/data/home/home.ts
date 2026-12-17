@@ -26,16 +26,16 @@ export const homeCopy = {
       en: "SOFTWARE ENGINEERING STUDIO",
     },
     title: {
-      es: "Ingeniería que convierte ideas en productos.",
-      en: "Engineering ideas into products.",
+      es: "Sistemas pensados para avanzar.",
+      en: "Systems designed to move forward.",
     },
     supporting: {
       es: "Diseñamos y construimos software que resuelve problemas reales.",
       en: "We design and build software that solves real problems.",
     },
     description: {
-      es: "Desde aplicaciones a medida y sistemas empresariales hasta productos digitales e integraciones, convertimos ideas en software confiable.",
-      en: "From custom applications and business systems to digital products and integrations, we turn ideas into reliable software.",
+      es: "Desde aplicaciones a medida y plataformas empresariales hasta productos digitales e integraciones, convertimos ideas en soluciones.",
+      en: "From custom applications and enterprise platforms to digital products and integrations, we turn ideas into solutions.",
     },
     primaryCta: {
       es: "Ponte en contacto",
