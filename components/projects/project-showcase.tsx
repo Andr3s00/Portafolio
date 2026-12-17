@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ProjectVisual } from "@/components/projects/project-visual";
+import { Grid } from "@/components/shared/grid";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/lib/i18n";
 import { localize } from "@/lib/localize";
@@ -51,11 +52,13 @@ export function ProjectShowcase({
   const links = project.links ?? [];
 
   return (
-    <article className="grid gap-10 py-12 md:grid-cols-12 md:items-start md:gap-12 md:py-20">
+    <Grid as="article" className="border-b border-grid-line">
       <div
         className={cn(
-          "flex flex-col items-start md:col-span-5 md:row-start-1",
-          reversed ? "md:col-start-8" : "md:col-start-1"
+          "col-span-4 flex flex-col items-start py-10 grid-gutter md:row-start-1 md:py-16",
+          reversed
+            ? "md:col-span-3 md:col-start-6 lg:col-span-5 lg:col-start-8"
+            : "md:col-span-3 md:col-start-1 lg:col-span-5 lg:col-start-1"
         )}
       >
         {category && (
@@ -76,14 +79,14 @@ export function ProjectShowcase({
           {localize(project.summary, locale)}
         </p>
 
-        <div className="mt-8 w-full border-t border-border pt-5">
+        <div className="mt-8 w-full border-t border-grid-line pt-5">
           <h4 className="text-sm text-muted-foreground">{text.problem}</h4>
           <p className="mt-2.5 max-w-lg text-base leading-7">
             {localize(project.problem, locale)}
           </p>
         </div>
 
-        <div className="mt-7 w-full border-t border-border pt-5">
+        <div className="mt-7 w-full border-t border-grid-line pt-5">
           <h4 className="text-sm text-muted-foreground">{text.solution}</h4>
           <p className="mt-2.5 max-w-lg text-base leading-7">
             {localize(project.solution, locale)}
@@ -91,7 +94,7 @@ export function ProjectShowcase({
         </div>
 
         {contribution && (
-          <div className="mt-7 w-full border-t border-border pt-5">
+          <div className="mt-7 w-full border-t border-grid-line pt-5">
             <h4 className="text-sm text-muted-foreground">
               {text.contribution}
             </h4>
@@ -102,7 +105,7 @@ export function ProjectShowcase({
         )}
 
         {project.technologies.length > 0 && (
-          <div className="mt-7 w-full border-t border-border pt-5">
+          <div className="mt-7 w-full border-t border-grid-line pt-5">
             <h4 className="text-sm text-muted-foreground">
               {text.technologies}
             </h4>
@@ -145,8 +148,10 @@ export function ProjectShowcase({
 
       <div
         className={cn(
-          "md:col-span-6 md:row-start-1",
-          reversed ? "md:col-start-1" : "md:col-start-7"
+          "col-span-4 border-t border-grid-line pt-10 pb-12 grid-gutter md:row-start-1 md:border-t-0 md:py-16",
+          reversed
+            ? "md:col-span-4 md:col-start-1 md:border-r lg:col-span-6 lg:col-start-1 lg:border-r"
+            : "md:col-span-4 md:col-start-5 md:border-l lg:col-span-6 lg:col-start-7 lg:border-l"
         )}
       >
         <ProjectVisual
@@ -155,6 +160,6 @@ export function ProjectShowcase({
           className="aspect-[4/3] w-full md:aspect-[16/11]"
         />
       </div>
-    </article>
+    </Grid>
   );
 }

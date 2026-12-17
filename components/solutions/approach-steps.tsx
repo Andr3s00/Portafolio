@@ -1,3 +1,4 @@
+import { Grid } from "@/components/shared/grid";
 import type { Locale } from "@/lib/i18n";
 import { localize } from "@/lib/localize";
 import { cn } from "@/lib/utils";
@@ -10,14 +11,14 @@ interface ApproachStepsProps {
 
 export function ApproachSteps({ steps, locale }: ApproachStepsProps) {
   return (
-    <ol className="grid border-t border-border md:grid-cols-3">
+    <Grid as="ol">
       {steps.map((step, index) => (
         <li
           key={step.id}
           className={cn(
-            "border-b border-border py-8 last:border-b-0 md:border-b-0 md:py-10",
-            index > 0 && "md:border-l md:border-border md:pl-8",
-            index < steps.length - 1 && "md:pr-8"
+            "col-span-4 py-8 grid-gutter md:col-span-8 md:py-10 lg:col-span-4",
+            index < steps.length - 1 && "border-b border-grid-line lg:border-b-0",
+            index > 0 && "lg:border-l lg:border-grid-line"
           )}
         >
           <span className="font-mono text-[11px] tracking-[0.12em] text-muted-foreground">
@@ -31,6 +32,6 @@ export function ApproachSteps({ steps, locale }: ApproachStepsProps) {
           </p>
         </li>
       ))}
-    </ol>
+    </Grid>
   );
 }

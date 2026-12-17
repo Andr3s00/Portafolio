@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Grid } from "@/components/shared/grid";
 import type { Locale } from "@/lib/i18n";
 import { localize } from "@/lib/localize";
 import { projectMenuCategories } from "@/src/data/navigation/mega-menu";
@@ -22,50 +23,54 @@ export function ProjectCompactEntry({
   const links = project.links ?? [];
 
   return (
-    <li className="grid gap-4 border-b border-border py-8 md:grid-cols-12 md:items-baseline md:gap-8">
-      <div className="md:col-span-5">
+    <Grid as="li" className="border-b border-grid-line">
+      <div className="col-span-4 py-7 grid-gutter md:col-span-5 md:py-8 lg:col-span-7">
         <h3 className="text-xl font-medium tracking-[-0.02em]">
           {project.name}
         </h3>
-        {type && (
-          <p className="mt-1 text-sm text-muted-foreground">{type}</p>
+        {(categoryLabel || type) && (
+          <p className="mt-1 flex flex-wrap gap-x-2 text-sm text-muted-foreground">
+            {categoryLabel && <span>{categoryLabel}</span>}
+            {categoryLabel && type && (
+              <span aria-hidden="true" className="text-border">
+                /
+              </span>
+            )}
+            {type && <span>{type}</span>}
+          </p>
         )}
         <p className="mt-3 max-w-md text-sm leading-6 text-muted-foreground">
           {localize(project.summary, locale)}
         </p>
       </div>
 
-      <div className="text-sm text-muted-foreground md:col-span-2">
-        {categoryLabel}
-      </div>
-
-      <div className="md:col-span-3">
+      <div className="col-span-4 border-t border-grid-line py-6 grid-gutter md:col-span-3 md:border-t-0 md:border-l md:py-8 lg:col-span-5">
         {project.technologies.length > 0 && (
           <p className="font-mono text-xs leading-5 text-muted-foreground">
             {project.technologies.join(" · ")}
           </p>
         )}
-      </div>
 
-      <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm md:col-span-2 md:justify-end">
-        <Link
-          href={`/${locale}/projects/${project.slug}`}
-          className="rounded-sm font-medium underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-        >
-          {isSpanish ? "Ver proyecto" : "View project"}
-        </Link>
-        {links.map((link) => (
-          <a
-            key={link.href}
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
+        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+          <Link
+            href={`/${locale}/projects/${project.slug}`}
             className="rounded-sm font-medium underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
           >
-            {localize(link.label, locale)}
-          </a>
-        ))}
+            {isSpanish ? "Ver proyecto" : "View project"}
+          </Link>
+          {links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-sm font-medium underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+            >
+              {localize(link.label, locale)}
+            </a>
+          ))}
+        </div>
       </div>
-    </li>
+    </Grid>
   );
 }

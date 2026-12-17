@@ -4,7 +4,7 @@ import { ApproachSteps } from "@/components/solutions/approach-steps";
 import { ImplementationPreview } from "@/components/solutions/implementation-preview";
 import { SolutionEntry } from "@/components/solutions/solution-entry";
 import { ContactBand } from "@/components/shared/contact-band";
-import { Container } from "@/components/shared/container";
+import { Grid, GridSection } from "@/components/shared/grid";
 import { SectionHeading } from "@/components/shared/section-heading";
 import type { Locale } from "@/lib/i18n";
 import { approachSteps } from "@/src/data/solutions/approach";
@@ -80,81 +80,85 @@ async function ServicesContent({ params }: Props) {
 
   return (
     <>
-      <section className="pt-16 pb-16 md:pt-24 md:pb-20">
-        <Container>
-          <h1 className="text-6xl font-medium leading-[0.95] tracking-[-0.045em] md:text-8xl">
-            {text.title}
-          </h1>
-          <p className="mt-8 max-w-xl text-lg leading-8 text-muted-foreground md:text-xl md:leading-9">
-            {text.description}
-          </p>
-        </Container>
-      </section>
+      <GridSection>
+        <Grid>
+          <div className="col-span-4 pt-16 pb-12 grid-gutter md:col-span-6 md:pt-24 md:pb-16 lg:col-span-8">
+            <h1 className="text-6xl font-medium leading-[0.95] tracking-[-0.045em] text-balance md:text-8xl">
+              {text.title}
+            </h1>
+            <p className="mt-8 max-w-xl text-lg leading-8 text-muted-foreground md:text-xl md:leading-9">
+              {text.description}
+            </p>
+          </div>
+        </Grid>
+      </GridSection>
 
-      <section className="pb-20 md:pb-28">
-        <Container>
-          <div className="grid gap-10 md:grid-cols-12 md:gap-8">
-            <div className="md:col-span-4">
-              <div className="md:sticky md:top-24">
-                <p className="text-sm text-muted-foreground">
-                  {text.overviewEyebrow}
-                </p>
-                <h2 className="mt-4 text-4xl font-medium leading-[1.05] tracking-[-0.03em] text-balance md:text-5xl">
-                  {text.overviewTitle}
-                </h2>
-                <p className="mt-5 max-w-sm text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
-                  {text.overviewDescription}
-                </p>
-              </div>
-            </div>
-
-            <div className="md:col-span-8">
-              <ul className="border-t border-border">
-                {solutions.map((solution) => (
-                  <SolutionEntry
-                    key={solution.id}
-                    solution={solution}
-                    related={implementations.filter((implementation) =>
-                      implementation.capabilities.includes(solution.id)
-                    )}
-                    locale={locale}
-                  />
-                ))}
-              </ul>
+      <GridSection>
+        <Grid>
+          <div className="col-span-4 pt-16 pb-10 grid-gutter md:col-span-3 md:py-20 lg:col-span-4 lg:py-24">
+            <div className="md:sticky md:top-24">
+              <p className="text-sm text-muted-foreground">
+                {text.overviewEyebrow}
+              </p>
+              <h2 className="mt-4 text-4xl font-medium leading-[1.05] tracking-[-0.03em] text-balance md:text-5xl">
+                {text.overviewTitle}
+              </h2>
+              <p className="mt-5 max-w-sm text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
+                {text.overviewDescription}
+              </p>
             </div>
           </div>
-        </Container>
-      </section>
 
-      <section className="border-t border-border py-20 md:py-28">
-        <Container>
-          <SectionHeading
-            eyebrow={text.approachEyebrow}
-            title={text.approachTitle}
-          />
-          <ApproachSteps steps={approachSteps} locale={locale} />
-        </Container>
-      </section>
-
-      <section className="border-t border-border py-20 md:py-28">
-        <Container>
-          <SectionHeading
-            eyebrow={text.implementationsEyebrow}
-            title={text.implementationsTitle}
-          />
-          <div className="border-t border-border">
-            {implementations.map((implementation, index) => (
-              <div key={implementation.id} className="border-b border-border">
-                <ImplementationPreview
-                  implementation={implementation}
+          <div className="col-span-4 border-t border-grid-line pb-16 grid-gutter md:col-span-5 md:border-t-0 md:border-l md:py-20 lg:col-span-8 lg:py-24">
+            <ul className="border-t-0 md:border-t md:border-grid-line">
+              {solutions.map((solution) => (
+                <SolutionEntry
+                  key={solution.id}
+                  solution={solution}
+                  related={implementations.filter((implementation) =>
+                    implementation.capabilities.includes(solution.id)
+                  )}
                   locale={locale}
-                  index={index}
                 />
-              </div>
-            ))}
+              ))}
+            </ul>
           </div>
-        </Container>
-      </section>
+        </Grid>
+      </GridSection>
+
+      <GridSection>
+        <Grid className="border-b border-grid-line">
+          <div className="col-span-4 py-16 grid-gutter md:col-span-6 md:py-20 lg:col-span-8 lg:py-24">
+            <SectionHeading
+              eyebrow={text.approachEyebrow}
+              title={text.approachTitle}
+              className="mb-0 md:mb-0"
+            />
+          </div>
+        </Grid>
+        <ApproachSteps steps={approachSteps} locale={locale} />
+      </GridSection>
+
+      <GridSection>
+        <Grid className="border-b border-grid-line">
+          <div className="col-span-4 py-16 grid-gutter md:col-span-6 md:py-20 lg:col-span-8 lg:py-24">
+            <SectionHeading
+              eyebrow={text.implementationsEyebrow}
+              title={text.implementationsTitle}
+              className="mb-0 md:mb-0"
+            />
+          </div>
+        </Grid>
+
+        {implementations.map((implementation, index) => (
+          <ImplementationPreview
+            key={implementation.id}
+            implementation={implementation}
+            locale={locale}
+            index={index}
+          />
+        ))}
+      </GridSection>
 
       <ContactBand
         locale={locale}

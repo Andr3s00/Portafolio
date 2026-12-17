@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ArrowUpRightIcon } from "lucide-react";
 import { ProjectVisual } from "@/components/projects/project-visual";
-import { Container } from "@/components/shared/container";
+import { Grid, GridSection } from "@/components/shared/grid";
 import { SectionHeading } from "@/components/shared/section-heading";
 import type { Locale } from "@/lib/i18n";
 import { localize } from "@/lib/localize";
+import { cn } from "@/lib/utils";
 import { homeCopy, homeSelection } from "@/src/data/home/home";
 import { getCategory } from "@/src/data/projects/categories";
 import { getProject } from "@/src/data/projects/projects";
@@ -32,35 +33,43 @@ export function SelectedWorkSection({ locale }: { locale: Locale }) {
     );
 
   return (
-    <section
-      aria-labelledby="selected-work-title"
-      className="border-t border-border py-24 md:py-32"
-    >
-      <Container>
-        <SectionHeading
-          id="selected-work-title"
-          title={text.title[locale]}
-          description={text.description[locale]}
-        />
+    <GridSection aria-labelledby="selected-work-title">
+      <Grid className="border-b border-grid-line">
+        <div className="col-span-4 py-16 grid-gutter md:col-span-6 md:py-20 lg:col-span-8 lg:py-24">
+          <SectionHeading
+            id="selected-work-title"
+            title={text.title[locale]}
+            description={text.description[locale]}
+            className="mb-0 max-w-2xl md:mb-0"
+          />
+        </div>
+      </Grid>
 
-        <div className="grid gap-x-8 gap-y-16 md:grid-cols-2">
-          {selectedProjects.map((project) => {
-            const category = localize(
-              getCategory(project.category).label,
-              locale
-            );
-            const type = project.type
-              ? localize(project.type, locale)
-              : undefined;
-            const contribution = project.contribution
-              ? localize(project.contribution, locale)
-              : undefined;
+      <Grid className="border-b border-grid-line">
+        {selectedProjects.map((project, index) => {
+          const category = localize(
+            getCategory(project.category).label,
+            locale
+          );
+          const type = project.type
+            ? localize(project.type, locale)
+            : undefined;
+          const contribution = project.contribution
+            ? localize(project.contribution, locale)
+            : undefined;
 
-            return (
+          return (
+            <div
+              key={project.slug}
+              className={cn(
+                "col-span-4 py-12 grid-gutter md:col-span-4 md:py-16 lg:col-span-6",
+                index > 0 &&
+                  "border-t border-grid-line md:border-t-0 md:border-l"
+              )}
+            >
               <Link
-                key={project.slug}
                 href={`/${locale}/projects/${project.slug}`}
-                className="group flex flex-col rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-4"
+                className="group flex h-full flex-col rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-4"
               >
                 <div className="overflow-hidden rounded-2xl">
                   <div className="transition-transform duration-500 ease-out group-hover:scale-[1.02] group-focus-visible:scale-[1.02]">
@@ -94,7 +103,7 @@ export function SelectedWorkSection({ locale }: { locale: Locale }) {
                   </p>
 
                   {contribution && (
-                    <div className="mt-3 w-full border-t border-border pt-4">
+                    <div className="mt-3 w-full border-t border-grid-line pt-4">
                       <p className="text-sm text-muted-foreground">
                         {text.contributionLabel[locale]}
                       </p>
@@ -113,74 +122,76 @@ export function SelectedWorkSection({ locale }: { locale: Locale }) {
                   </span>
                 </div>
               </Link>
+            </div>
+          );
+        })}
+      </Grid>
+
+      {selectedImplementations.length > 0 && (
+        <div>
+          {selectedImplementations.map((implementation) => {
+            const capabilityTitles = implementation.capabilities
+              .map((id) => solutionTitles.get(id))
+              .filter(
+                (title): title is NonNullable<typeof title> => Boolean(title)
+              )
+              .map((title) => localize(title, locale))
+              .join(", ");
+
+            return (
+              <Grid key={implementation.id} className="border-b border-grid-line">
+                <div className="col-span-4 grid-gutter pt-8 pb-3 md:col-span-2 md:py-8">
+                  <p className="text-sm text-muted-foreground">
+                    {text.implementationLabel[locale]}
+                  </p>
+                </div>
+
+                <div className="col-span-4 border-t border-grid-line pt-5 pb-5 grid-gutter md:col-span-3 md:border-t-0 md:border-l md:py-8">
+                  <h3 className="text-xl font-medium tracking-[-0.02em] md:text-2xl">
+                    {implementation.name}
+                  </h3>
+                  {capabilityTitles && (
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      {capabilityTitles}
+                    </p>
+                  )}
+                </div>
+
+                <div className="col-span-4 border-t border-grid-line py-6 grid-gutter md:col-span-3 md:border-t-0 md:border-l md:py-8 lg:col-span-7">
+                  <p className="max-w-md text-base leading-7 text-muted-foreground">
+                    {localize(implementation.description, locale)}
+                  </p>
+                  <Link
+                    href={`/${locale}/services#${implementation.id}`}
+                    className="group/link mt-4 inline-flex items-center gap-1.5 rounded-sm text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                  >
+                    {text.implementationLink[locale]}
+                    <ArrowUpRightIcon
+                      aria-hidden="true"
+                      className="size-3.5 transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+                    />
+                  </Link>
+                </div>
+              </Grid>
             );
           })}
         </div>
+      )}
 
-        {selectedImplementations.length > 0 && (
-          <div className="mt-16 border-t border-border">
-            {selectedImplementations.map((implementation) => {
-              const capabilityTitles = implementation.capabilities
-                .map((id) => solutionTitles.get(id))
-                .filter(
-                  (title): title is NonNullable<typeof title> => Boolean(title)
-                )
-                .map((title) => localize(title, locale))
-                .join(", ");
-
-              return (
-                <article
-                  key={implementation.id}
-                  className="grid gap-4 border-b border-border py-8 md:grid-cols-12 md:items-baseline md:gap-8"
-                >
-                  <p className="text-sm text-muted-foreground md:col-span-2">
-                    {text.implementationLabel[locale]}
-                  </p>
-
-                  <div className="md:col-span-3">
-                    <h3 className="text-xl font-medium tracking-[-0.02em] md:text-2xl">
-                      {implementation.name}
-                    </h3>
-                    {capabilityTitles && (
-                      <p className="mt-2 text-sm text-muted-foreground">
-                        {capabilityTitles}
-                      </p>
-                    )}
-                  </div>
-
-                  <p className="max-w-md text-base leading-7 text-muted-foreground md:col-span-4">
-                    {localize(implementation.description, locale)}
-                  </p>
-
-                  <div className="md:col-span-3 md:justify-self-end">
-                    <Link
-                      href={`/${locale}/services#${implementation.id}`}
-                      className="group/link inline-flex items-center gap-1.5 rounded-sm text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-                    >
-                      {text.implementationLink[locale]}
-                      <ArrowUpRightIcon
-                        aria-hidden="true"
-                        className="size-3.5 transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
-                      />
-                    </Link>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        )}
-
-        <Link
-          href={`/${locale}/projects`}
-          className="group/link mt-10 inline-flex items-center gap-1.5 rounded-sm text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-        >
-          {text.allLink[locale]}
-          <ArrowUpRightIcon
-            aria-hidden="true"
-            className="size-3.5 transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
-          />
-        </Link>
-      </Container>
-    </section>
+      <Grid>
+        <div className="col-span-4 py-6 grid-gutter md:col-span-8 lg:col-span-12">
+          <Link
+            href={`/${locale}/projects`}
+            className="group/link inline-flex items-center gap-1.5 rounded-sm text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+          >
+            {text.allLink[locale]}
+            <ArrowUpRightIcon
+              aria-hidden="true"
+              className="size-3.5 transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+            />
+          </Link>
+        </div>
+      </Grid>
+    </GridSection>
   );
 }

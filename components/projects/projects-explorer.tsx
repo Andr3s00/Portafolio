@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ProjectCompactEntry } from "@/components/projects/project-compact-entry";
 import { ProjectShowcase } from "@/components/projects/project-showcase";
+import { Grid } from "@/components/shared/grid";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/lib/i18n";
 import { localize } from "@/lib/localize";
@@ -51,13 +52,15 @@ export function ProjectsExplorer({ projects, locale }: ProjectsExplorerProps) {
   const hasResults = visibleFeatured.length > 0 || visibleMore.length > 0;
 
   return (
-    <div className="flex flex-col gap-14 md:gap-20">
-      <div className="border-y border-border py-6 md:py-8">
-        <div className="flex flex-col gap-4 md:flex-row md:gap-10">
-          <p className="text-sm text-muted-foreground md:w-32 md:shrink-0">
+    <div>
+      <Grid className="border-b border-grid-line">
+        <div className="col-span-4 pt-6 grid-gutter md:col-span-2 md:py-8">
+          <p className="text-sm text-muted-foreground">
             {isSpanish ? "Categorías" : "Categories"}
           </p>
+        </div>
 
+        <div className="col-span-4 border-t border-grid-line pb-6 grid-gutter md:col-span-6 md:border-t-0 md:border-l md:py-8">
           <div className="flex flex-col gap-3">
             <div
               role="group"
@@ -97,43 +100,48 @@ export function ProjectsExplorer({ projects, locale }: ProjectsExplorerProps) {
             )}
           </div>
         </div>
-      </div>
+      </Grid>
 
       {!hasResults ? (
-        <div className="border-y border-border py-16 md:py-24">
-          <p className="text-lg leading-8 text-muted-foreground">
-            {isSpanish
-              ? "Todavía no hay proyectos en esta categoría."
-              : "There are no projects in this category yet."}
-          </p>
-          <button
-            type="button"
-            onClick={() => setActive("all")}
-            className="mt-4 rounded-sm text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-          >
-            {isSpanish ? "Ver todos los proyectos" : "View all projects"}
-          </button>
-        </div>
+        <Grid>
+          <div className="col-span-4 border-b border-grid-line py-16 grid-gutter md:col-span-8 md:py-24">
+            <p className="text-lg leading-8 text-muted-foreground">
+              {isSpanish
+                ? "Todavía no hay proyectos en esta categoría."
+                : "There are no projects in this category yet."}
+            </p>
+            <button
+              type="button"
+              onClick={() => setActive("all")}
+              className="mt-4 rounded-sm text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+            >
+              {isSpanish ? "Ver todos los proyectos" : "View all projects"}
+            </button>
+          </div>
+        </Grid>
       ) : (
         <>
           {visibleFeatured.length > 0 && (
             <section aria-labelledby="featured-projects-title">
-              <h2
-                id="featured-projects-title"
-                className="text-sm text-muted-foreground"
-              >
-                {isSpanish ? "Proyectos destacados" : "Featured Projects"}
-              </h2>
+              <Grid>
+                <div className="col-span-4 pt-10 pb-4 grid-gutter md:col-span-8 md:pt-12 md:pb-5">
+                  <h2
+                    id="featured-projects-title"
+                    className="text-sm text-muted-foreground"
+                  >
+                    {isSpanish ? "Proyectos destacados" : "Featured Projects"}
+                  </h2>
+                </div>
+              </Grid>
 
-              <div className="mt-4 border-t border-border">
+              <div>
                 {visibleFeatured.map((project, index) => (
-                  <div key={project.slug} className="border-b border-border">
-                    <ProjectShowcase
-                      project={project}
-                      locale={locale}
-                      index={index}
-                    />
-                  </div>
+                  <ProjectShowcase
+                    key={project.slug}
+                    project={project}
+                    locale={locale}
+                    index={index}
+                  />
                 ))}
               </div>
             </section>
@@ -141,14 +149,18 @@ export function ProjectsExplorer({ projects, locale }: ProjectsExplorerProps) {
 
           {visibleMore.length > 0 && (
             <section aria-labelledby="more-projects-title">
-              <h2
-                id="more-projects-title"
-                className="text-sm text-muted-foreground"
-              >
-                {isSpanish ? "Más proyectos" : "More Projects"}
-              </h2>
+              <Grid>
+                <div className="col-span-4 pt-10 pb-4 grid-gutter md:col-span-8 md:pt-12 md:pb-5">
+                  <h2
+                    id="more-projects-title"
+                    className="text-sm text-muted-foreground"
+                  >
+                    {isSpanish ? "Más proyectos" : "More Projects"}
+                  </h2>
+                </div>
+              </Grid>
 
-              <ul className="mt-4 border-t border-border">
+              <ul>
                 {visibleMore.map((project) => (
                   <ProjectCompactEntry
                     key={project.slug}

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Container } from "@/components/shared/container";
+import { Grid, GridSection } from "@/components/shared/grid";
 
 type FormPageLayoutProps = {
   title: string;
@@ -15,9 +15,9 @@ export function FormPageLayout({
   children,
 }: FormPageLayoutProps) {
   return (
-    <section className="pt-16 pb-28 md:pt-24 md:pb-36">
-      <Container>
-        <div className="max-w-3xl">
+    <GridSection className="border-b-0">
+      <Grid className="border-b border-grid-line">
+        <div className="col-span-4 pt-16 pb-10 grid-gutter md:col-span-6 md:pt-24 md:pb-14 lg:col-span-8">
           <h1 className="text-[clamp(2.75rem,6.5vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.045em] text-balance">
             {title}
           </h1>
@@ -25,12 +25,16 @@ export function FormPageLayout({
             {description}
           </p>
         </div>
+      </Grid>
 
-        <div className="mt-14 grid gap-10 border-t border-border pt-8 md:mt-20 md:grid-cols-12 md:gap-8 md:pt-10">
-          <aside className="md:col-span-3">{aside}</aside>
-          <div className="md:col-span-8 md:col-start-5">{children}</div>
+      <Grid>
+        <aside className="col-span-4 py-8 grid-gutter md:col-span-8 md:py-10 lg:col-span-3 lg:py-16">
+          {aside}
+        </aside>
+        <div className="col-span-4 border-t border-grid-line py-10 grid-gutter md:col-span-8 md:py-12 lg:col-span-8 lg:col-start-5 lg:border-t-0 lg:border-l lg:py-16">
+          {children}
         </div>
-      </Container>
-    </section>
+      </Grid>
+    </GridSection>
   );
 }

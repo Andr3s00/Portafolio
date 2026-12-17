@@ -23,7 +23,7 @@ export function SolutionEntry({
   return (
     <li
       id={solution.id}
-      className="grid scroll-mt-24 grid-cols-[2.25rem_1fr] gap-x-3 border-b border-border py-8 md:grid-cols-[3.5rem_1fr] md:gap-x-6 md:py-10"
+      className="grid scroll-mt-24 grid-cols-[2.25rem_1fr] gap-x-3 border-b border-grid-line py-8 md:grid-cols-[3.5rem_1fr] md:gap-x-6 md:py-10"
     >
       <span className="pt-1 font-mono text-[11px] tracking-[0.12em] text-muted-foreground md:pt-1.5">
         {solution.number}

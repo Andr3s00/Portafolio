@@ -2,10 +2,11 @@ import Link from "next/link";
 import { ProjectCard } from "@/components/projects/project-card";
 import { ProjectVisual } from "@/components/projects/project-visual";
 import { ContactBand } from "@/components/shared/contact-band";
-import { Container } from "@/components/shared/container";
+import { Grid, GridSection } from "@/components/shared/grid";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/lib/i18n";
 import { localize } from "@/lib/localize";
+import { cn } from "@/lib/utils";
 import { getCategory } from "@/src/data/projects/categories";
 import type { Project } from "@/src/data/types";
 
@@ -56,56 +57,64 @@ export function ProjectDetail({ project, locale, others }: ProjectDetailProps) {
 
   return (
     <>
-      <section className="pt-16 pb-12 md:pt-24">
-        <Container>
-          <Link
-            href={`/${locale}/projects`}
-            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            ← {copy.back}
-          </Link>
+      <GridSection>
+        <Grid>
+          <div className="col-span-4 pt-16 pb-10 grid-gutter md:col-span-6 md:pt-24 md:pb-14 lg:col-span-8">
+            <Link
+              href={`/${locale}/projects`}
+              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              ← {copy.back}
+            </Link>
 
-          <p className="mt-10 text-sm text-muted-foreground">{category}</p>
+            <p className="mt-10 text-sm text-muted-foreground">{category}</p>
 
-          <h1 className="mt-4 text-5xl font-medium leading-[1] tracking-[-0.045em] text-balance md:text-8xl">
-            {project.name}
-          </h1>
+            <h1 className="mt-4 text-5xl font-medium leading-[1] tracking-[-0.045em] text-balance md:text-8xl">
+              {project.name}
+            </h1>
 
-          <p className="mt-8 max-w-2xl text-xl leading-9 text-muted-foreground">
-            {localize(project.summary, locale)}
-          </p>
-
-          {project.technologies.length > 0 && (
-            <ul className="mt-8 flex flex-wrap gap-2">
-              {project.technologies.map((tech) => (
-                <li
-                  key={tech}
-                  className="rounded-full border px-3 py-1 font-mono text-xs text-muted-foreground"
-                >
-                  {tech}
-                </li>
-              ))}
-            </ul>
-          )}
-        </Container>
-      </section>
-
-      <Container>
-        <ProjectVisual
-          project={project}
-          locale={locale}
-          className="aspect-[4/3] md:aspect-[16/9]"
-        />
-      </Container>
-
-      <Container className="pb-24">
-        {project.provisional && (
-          <div className="mt-8 rounded-2xl border border-dashed px-6 py-5">
-            <p className="font-medium">{copy.provisionalTitle}</p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {copy.provisionalText}
+            <p className="mt-8 max-w-2xl text-xl leading-9 text-muted-foreground">
+              {localize(project.summary, locale)}
             </p>
+
+            {project.technologies.length > 0 && (
+              <ul className="mt-8 flex flex-wrap gap-2">
+                {project.technologies.map((tech) => (
+                  <li
+                    key={tech}
+                    className="rounded-full border px-3 py-1 font-mono text-xs text-muted-foreground"
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
+        </Grid>
+      </GridSection>
+
+      <GridSection>
+        <Grid>
+          <div className="col-span-4 py-10 grid-gutter md:col-span-8 lg:col-span-12">
+            <ProjectVisual
+              project={project}
+              locale={locale}
+              className="aspect-[4/3] md:aspect-[16/9]"
+            />
+          </div>
+        </Grid>
+
+        {project.provisional && (
+          <Grid className="border-t border-grid-line">
+            <div className="col-span-4 py-6 grid-gutter md:col-span-8 lg:col-span-12">
+              <div className="rounded-2xl border border-dashed px-6 py-5">
+                <p className="font-medium">{copy.provisionalTitle}</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {copy.provisionalText}
+                </p>
+              </div>
+            </div>
+          </Grid>
         )}
 
         <DetailRow title={copy.problem}>
@@ -135,7 +144,7 @@ export function ProjectDetail({ project, locale, others }: ProjectDetailProps) {
         </DetailRow>
 
         <DetailRow title={copy.screenshots}>
-          <div className="grid gap-5 md:grid-cols-2">
+          <div className="grid gap-5 sm:grid-cols-2">
             {[0, 1].map((slot) => (
               <div
                 key={slot}
@@ -169,24 +178,34 @@ export function ProjectDetail({ project, locale, others }: ProjectDetailProps) {
             <p className="text-lg text-muted-foreground">{copy.noLinks}</p>
           )}
         </DetailRow>
+      </GridSection>
 
-        <div className="mt-24 border-t pt-16">
-          <h2 className="text-3xl font-medium tracking-[-0.03em]">
-            {copy.others}
-          </h2>
-
-          <div className="mt-10 grid gap-x-8 gap-y-16 md:grid-cols-2">
-            {others.slice(0, 2).map((other) => (
-              <ProjectCard key={other.slug} project={other} locale={locale} />
-            ))}
+      <GridSection>
+        <Grid className="border-b border-grid-line">
+          <div className="col-span-4 py-14 grid-gutter md:col-span-8 lg:col-span-12">
+            <h2 className="text-3xl font-medium tracking-[-0.03em]">
+              {copy.others}
+            </h2>
           </div>
-        </div>
+        </Grid>
 
-      </Container>
+        <Grid>
+          {others.slice(0, 2).map((other, index) => (
+            <div
+              key={other.slug}
+              className={cn(
+                "col-span-4 py-10 grid-gutter md:col-span-4 md:py-14 lg:col-span-6",
+                index > 0 &&
+                  "border-t border-grid-line md:border-t-0 md:border-l"
+              )}
+            >
+              <ProjectCard project={other} locale={locale} />
+            </div>
+          ))}
+        </Grid>
+      </GridSection>
 
-      <div className="mt-24">
-        <ContactBand locale={locale} />
-      </div>
+      <ContactBand locale={locale} />
     </>
   );
 }
@@ -199,11 +218,13 @@ function DetailRow({
   children: React.ReactNode;
 }) {
   return (
-    <div className="grid gap-6 border-t border-border py-12 md:grid-cols-12 md:gap-8">
-      <h2 className="text-sm font-medium text-muted-foreground md:col-span-4">
-        {title}
-      </h2>
-      <div className="md:col-span-7 md:col-start-6">{children}</div>
-    </div>
+    <Grid className="border-t border-grid-line">
+      <div className="col-span-4 pt-6 pb-2 grid-gutter md:col-span-3 md:py-10 lg:col-span-4 lg:py-12">
+        <h2 className="text-sm font-medium text-muted-foreground">{title}</h2>
+      </div>
+      <div className="col-span-4 border-t border-grid-line pb-10 pt-4 grid-gutter md:col-span-5 md:border-t-0 md:border-l md:py-10 lg:col-span-8 lg:py-12">
+        {children}
+      </div>
+    </Grid>
   );
 }

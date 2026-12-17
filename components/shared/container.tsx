@@ -1,4 +1,4 @@
-
+import { GridFrame } from "@/components/shared/grid";
 import { cn } from "@/lib/utils";
 
 interface ContainerProps {
@@ -6,18 +6,10 @@ interface ContainerProps {
   className?: string;
 }
 
-export function Container({
-  children,
-  className,
-}: ContainerProps) {
+export function Container({ children, className }: ContainerProps) {
   return (
-    <div
-      className={cn(
-        "mx-auto w-full max-w-6xl px-6 md:px-8",
-        className
-      )}
-    >
-      {children}
-    </div>
+    <GridFrame bordered={false}>
+      <div className={cn("grid-gutter", className)}>{children}</div>
+    </GridFrame>
   );
 }

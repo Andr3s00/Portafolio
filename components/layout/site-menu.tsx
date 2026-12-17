@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowUpRightIcon } from "lucide-react";
 import { ProjectVisual } from "@/components/projects/project-visual";
+import { GridFrame } from "@/components/shared/grid";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -134,7 +135,7 @@ function MenuHeading({
 function ProductsPanel({ locale }: { locale: Locale }) {
   return (
     <NavigationMenuContent className="w-[var(--available-width,100vw)] p-0">
-      <div className="mx-auto w-full max-w-6xl px-6 md:px-8">
+      <GridFrame bordered={false} frameClassName="grid-gutter">
         <div className="grid gap-10 py-12 md:grid-cols-3 md:gap-0">
           {productColumns.map((items, index) => (
             <div
@@ -184,7 +185,7 @@ function ProductsPanel({ locale }: { locale: Locale }) {
             </div>
           ))}
         </div>
-      </div>
+      </GridFrame>
     </NavigationMenuContent>
   );
 }
@@ -195,7 +196,7 @@ function ProjectsPanel({ locale }: { locale: Locale }) {
 
   return (
     <NavigationMenuContent className="w-[var(--available-width,100vw)] p-0">
-      <div className="mx-auto w-full max-w-6xl px-6 md:px-8">
+      <GridFrame bordered={false} frameClassName="grid-gutter">
         <MenuHeading
           title={localize(heading.title, locale)}
           description={localize(heading.description, locale)}
@@ -274,7 +275,7 @@ function ProjectsPanel({ locale }: { locale: Locale }) {
             </div>
           </div>
         </div>
-      </div>
+      </GridFrame>
     </NavigationMenuContent>
   );
 }
@@ -285,7 +286,7 @@ function SolutionsPanel({ locale }: { locale: Locale }) {
 
   return (
     <NavigationMenuContent className="w-[var(--available-width,100vw)] p-0">
-      <div className="mx-auto w-full max-w-6xl px-6 md:px-8">
+      <GridFrame bordered={false} frameClassName="grid-gutter">
         <MenuHeading
           title={localize(heading.title, locale)}
           description={localize(heading.description, locale)}
@@ -322,7 +323,7 @@ function SolutionsPanel({ locale }: { locale: Locale }) {
             ))}
           </ul>
         </div>
-      </div>
+      </GridFrame>
     </NavigationMenuContent>
   );
 }

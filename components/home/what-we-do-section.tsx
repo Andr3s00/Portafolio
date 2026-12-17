@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRightIcon } from "lucide-react";
-import { Container } from "@/components/shared/container";
+import { Grid, GridSection } from "@/components/shared/grid";
 import type { Locale } from "@/lib/i18n";
 import { homeCapabilities, homeCopy } from "@/src/data/home/home";
 
@@ -8,31 +8,28 @@ export function WhatWeDoSection({ locale }: { locale: Locale }) {
   const text = homeCopy.capabilities;
 
   return (
-    <section
-      aria-labelledby="what-we-do-title"
-      className="border-t border-border py-24 md:py-32"
-    >
-      <Container>
-        <div className="grid gap-12 md:grid-cols-12 md:gap-8">
-          <div className="md:col-span-4">
-            <div className="md:sticky md:top-24">
-              <h2
-                id="what-we-do-title"
-                className="text-4xl font-medium leading-[1.05] tracking-[-0.03em] text-balance md:text-5xl"
-              >
-                {text.title[locale]}
-              </h2>
-              <p className="mt-5 max-w-sm text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
-                {text.description[locale]}
-              </p>
-            </div>
+    <GridSection aria-labelledby="what-we-do-title">
+      <Grid>
+        <div className="col-span-4 pt-16 pb-10 grid-gutter md:col-span-3 md:py-24 lg:col-span-4 lg:py-28">
+          <div className="md:sticky md:top-24">
+            <h2
+              id="what-we-do-title"
+              className="text-4xl font-medium leading-[1.05] tracking-[-0.03em] text-balance md:text-5xl"
+            >
+              {text.title[locale]}
+            </h2>
+            <p className="mt-5 max-w-sm text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
+              {text.description[locale]}
+            </p>
           </div>
+        </div>
 
-          <ul className="border-t border-border md:col-span-7 md:col-start-6">
+        <div className="col-span-4 border-t border-grid-line pb-16 grid-gutter md:col-span-5 md:border-t-0 md:border-l md:py-24 lg:col-span-8 lg:py-28">
+          <ul className="border-t-0 md:border-t md:border-grid-line">
             {homeCapabilities.map((item) => (
               <li
                 key={item.id}
-                className="grid gap-4 border-b border-border py-8 md:grid-cols-[3.5rem_1fr] md:gap-x-6 md:py-10"
+                className="grid gap-4 border-b border-grid-line py-8 md:grid-cols-[3.5rem_1fr] md:gap-x-6 md:py-10"
               >
                 <span className="pt-1 font-mono text-[11px] tracking-[0.12em] text-muted-foreground md:pt-1.5">
                   {item.number}
@@ -60,7 +57,7 @@ export function WhatWeDoSection({ locale }: { locale: Locale }) {
             ))}
           </ul>
         </div>
-      </Container>
-    </section>
+      </Grid>
+    </GridSection>
   );
 }

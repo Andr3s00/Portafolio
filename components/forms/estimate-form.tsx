@@ -330,7 +330,7 @@ export function EstimateForm({ locale, initialType }: EstimateFormProps) {
   const asideNode = (
     <div className="md:sticky md:top-24">
       <nav aria-label={text.stepsNavLabel[locale]}>
-        <ol className="grid grid-cols-4 gap-2 border-t border-border md:flex md:flex-col md:gap-0">
+        <ol className="grid grid-cols-4 gap-2 border-t border-grid-line md:gap-0 lg:flex lg:flex-col">
           {steps.map((step, index) => {
             const isCurrent = index === stepIndex;
             const isCompleted = completed[index] && !isCurrent;
@@ -340,7 +340,7 @@ export function EstimateForm({ locale, initialType }: EstimateFormProps) {
             return (
               <li
                 key={step.id}
-                className="border-b border-border md:last:border-b-0"
+                className="border-b border-grid-line lg:last:border-b-0"
               >
                 <button
                   type="button"
@@ -348,7 +348,7 @@ export function EstimateForm({ locale, initialType }: EstimateFormProps) {
                   disabled={!isReachable}
                   aria-current={isCurrent ? "step" : undefined}
                   className={cn(
-                    "flex w-full flex-col items-start gap-1 pt-3 pb-4 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:flex-row md:items-baseline md:gap-3 md:py-4",
+                    "flex w-full flex-col items-start gap-1 pt-3 pb-4 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50 lg:flex-row lg:items-baseline lg:gap-3 lg:py-4",
                     isCurrent
                       ? "text-foreground"
                       : isCompleted
@@ -366,7 +366,7 @@ export function EstimateForm({ locale, initialType }: EstimateFormProps) {
                   </span>
                   <span
                     className={cn(
-                      "text-xs leading-4 md:text-sm md:leading-5",
+                      "text-xs leading-4 lg:text-sm lg:leading-5",
                       isCurrent && "font-medium"
                     )}
                   >
@@ -379,7 +379,7 @@ export function EstimateForm({ locale, initialType }: EstimateFormProps) {
         </ol>
       </nav>
 
-      <div className="mt-8 border-t border-border pt-6">
+      <div className="mt-8 border-t border-grid-line pt-6">
         <p className="text-sm leading-6 text-muted-foreground">
           {aside.contactPrompt[locale]}
         </p>
@@ -403,7 +403,7 @@ export function EstimateForm({ locale, initialType }: EstimateFormProps) {
       description={estimateCopy.description[locale]}
       aside={asideNode}
     >
-      <div className="border-b border-border pb-6">
+      <div className="border-b border-grid-line pb-6">
         <p className="font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase">
           {progressLabel}
         </p>
@@ -746,7 +746,7 @@ export function EstimateForm({ locale, initialType }: EstimateFormProps) {
           </>
         )}
 
-        <div className="flex flex-col gap-3 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-grid-line pt-8 sm:flex-row sm:items-center sm:justify-between">
           {stepIndex > 0 ? (
             <button
               type="button"

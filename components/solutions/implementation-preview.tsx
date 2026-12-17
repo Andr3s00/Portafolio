@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ProjectVisual } from "@/components/projects/project-visual";
+import { Grid } from "@/components/shared/grid";
 import type { Locale } from "@/lib/i18n";
 import { localize } from "@/lib/localize";
 import { cn } from "@/lib/utils";
@@ -48,19 +49,19 @@ export function ImplementationPreview({
     );
 
   return (
-    <article
+    <Grid
+      as="article"
       id={implementation.id}
-      className="grid scroll-mt-24 gap-8 py-12 md:grid-cols-12 md:items-start md:gap-12 md:py-16"
+      className="scroll-mt-24 border-b border-grid-line last:border-b-0"
     >
       <div
         className={cn(
-          "flex flex-col items-start",
+          "col-span-4 flex flex-col items-start py-10 grid-gutter md:row-start-1 md:py-14",
           project
-            ? cn(
-                "md:col-span-5 md:row-start-1",
-                reversed ? "md:col-start-8" : "md:col-start-1"
-              )
-            : "md:col-span-7"
+            ? reversed
+              ? "md:col-span-3 md:col-start-6 lg:col-span-5 lg:col-start-8"
+              : "md:col-span-3 md:col-start-1 lg:col-span-5 lg:col-start-1"
+            : "md:col-span-8 lg:col-span-7"
         )}
       >
         <h3 className="text-3xl font-medium leading-[1.05] tracking-[-0.035em] md:text-4xl">
@@ -72,7 +73,7 @@ export function ImplementationPreview({
         </p>
 
         {capabilities.length > 0 && (
-          <div className="mt-7 w-full border-t border-border pt-5">
+          <div className="mt-7 w-full border-t border-grid-line pt-5">
             <p className="text-sm text-muted-foreground">{text.capabilities}</p>
             <ul className="mt-2 flex flex-wrap gap-x-1.5 text-sm">
               {capabilities.map((capability) => (
@@ -105,8 +106,10 @@ export function ImplementationPreview({
       {project && (
         <div
           className={cn(
-            "md:col-span-6 md:row-start-1",
-            reversed ? "md:col-start-1" : "md:col-start-7"
+            "col-span-4 border-t border-grid-line pt-10 pb-12 grid-gutter md:row-start-1 md:border-t-0 md:py-14",
+            reversed
+              ? "md:col-span-4 md:col-start-1 md:border-r lg:col-span-6 lg:col-start-1 lg:border-r"
+              : "md:col-span-4 md:col-start-5 md:border-l lg:col-span-6 lg:col-start-7 lg:border-l"
           )}
         >
           <ProjectVisual
@@ -116,6 +119,6 @@ export function ImplementationPreview({
           />
         </div>
       )}
-    </article>
+    </Grid>
   );
 }

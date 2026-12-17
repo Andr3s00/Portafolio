@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ProductsExplorer } from "@/components/products/products-explorer";
 import { ContactBand } from "@/components/shared/contact-band";
-import { Container } from "@/components/shared/container";
+import { Grid, GridSection } from "@/components/shared/grid";
 import type { Locale } from "@/lib/i18n";
 import { products } from "@/src/data/products/products";
 
@@ -57,22 +57,22 @@ async function ProductsContent({ params }: Props) {
 
   return (
     <>
-      <section className="pt-16 pb-16 md:pt-24 md:pb-20">
-        <Container>
-          <h1 className="text-6xl font-medium leading-[0.95] tracking-[-0.045em] md:text-8xl">
-            {text.title}
-          </h1>
-          <p className="mt-8 max-w-xl text-lg leading-8 text-muted-foreground md:text-xl md:leading-9">
-            {text.description}
-          </p>
-        </Container>
-      </section>
+      <GridSection>
+        <Grid>
+          <div className="col-span-4 pt-16 pb-12 grid-gutter md:col-span-6 md:pt-24 md:pb-16 lg:col-span-8">
+            <h1 className="text-6xl font-medium leading-[0.95] tracking-[-0.045em] text-balance md:text-8xl">
+              {text.title}
+            </h1>
+            <p className="mt-8 max-w-xl text-lg leading-8 text-muted-foreground md:text-xl md:leading-9">
+              {text.description}
+            </p>
+          </div>
+        </Grid>
+      </GridSection>
 
-      <section className="pb-32">
-        <Container>
-          <ProductsExplorer products={products} locale={locale} />
-        </Container>
-      </section>
+      <GridSection className="border-b-0">
+        <ProductsExplorer products={products} locale={locale} />
+      </GridSection>
 
       <ContactBand
         locale={locale}

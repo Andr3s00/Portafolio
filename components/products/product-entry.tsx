@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ProductPreview } from "@/components/products/product-preview";
 import { ProductStatusBadge } from "@/components/products/product-status-badge";
+import { Grid } from "@/components/shared/grid";
 import type { Locale } from "@/lib/i18n";
 import { localize } from "@/lib/localize";
 import { productCategories } from "@/src/data/navigation/mega-menu";
@@ -40,8 +41,8 @@ export function ProductEntry({ product, locale }: ProductEntryProps) {
     .map((title) => localize(title, locale));
 
   return (
-    <article className="grid gap-10 py-12 md:grid-cols-12 md:items-start md:gap-12 md:py-20">
-      <div className="flex flex-col items-start md:col-span-6">
+    <Grid as="article" className="border-b border-grid-line">
+      <div className="col-span-4 flex flex-col items-start py-10 grid-gutter md:col-span-4 md:py-16 lg:col-span-6">
         <div className="flex flex-wrap items-center gap-3">
           <ProductStatusBadge status={product.status} locale={locale} />
           <span className="text-sm text-muted-foreground">
@@ -63,14 +64,17 @@ export function ProductEntry({ product, locale }: ProductEntryProps) {
             className="mt-5 flex flex-wrap gap-x-1.5 text-sm text-muted-foreground"
           >
             {categories.map((title) => (
-              <li key={title} className="after:content-[','] last:after:content-none">
+              <li
+                key={title}
+                className="after:content-[','] last:after:content-none"
+              >
                 {title}
               </li>
             ))}
           </ul>
         )}
 
-        <div className="mt-10 w-full border-t border-border pt-6">
+        <div className="mt-10 w-full border-t border-grid-line pt-6">
           <h4 className="text-sm text-muted-foreground">{text.problem}</h4>
           <p className="mt-3 max-w-lg text-base leading-7">
             {localize(product.problem, locale)}
@@ -78,13 +82,13 @@ export function ProductEntry({ product, locale }: ProductEntryProps) {
         </div>
 
         {features && features.length > 0 && (
-          <div className="mt-8 w-full border-t border-border pt-6">
+          <div className="mt-8 w-full border-t border-grid-line pt-6">
             <h4 className="text-sm text-muted-foreground">{text.features}</h4>
             <ul className="mt-2 w-full">
               {features.map((feature) => (
                 <li
                   key={feature}
-                  className="border-b border-border/60 py-3 text-base leading-7 last:border-b-0"
+                  className="border-b border-grid-line/60 py-3 text-base leading-7 last:border-b-0"
                 >
                   {feature}
                 </li>
@@ -124,13 +128,13 @@ export function ProductEntry({ product, locale }: ProductEntryProps) {
         )}
       </div>
 
-      <div className="md:col-span-6">
+      <div className="col-span-4 border-t border-grid-line py-10 grid-gutter md:col-span-4 md:border-t-0 md:border-l md:py-16 lg:col-span-6">
         <ProductPreview
           product={product}
           locale={locale}
           className="aspect-[4/3] w-full md:aspect-[5/4]"
         />
       </div>
-    </article>
+    </Grid>
   );
 }
